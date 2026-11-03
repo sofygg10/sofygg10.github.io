@@ -114,9 +114,21 @@
       'p2.aria.github': 'Ver el repositorio de FurLife Luna en GitHub',
 
       // P3 · FurWay
-      'p3.problem': 'Encontrar a una persona de confianza que pasee a tu mascota suele depender de recomendaciones informales.',
-      'p3.solution': 'Una aplicación digital que conecta a dueños de mascotas con paseadores.',
-      'p3.note': 'Proyecto en desarrollo. Los detalles técnicos y capturas se publicarán aquí cuando estén listos.',
+      'p3.type': 'App móvil · Manizales',
+      'p3.problem': 'Encontrar a una persona de confianza que pasee a tu mascota suele depender de recomendaciones informales, y el dueño no sabe qué pasó durante el paseo.',
+      'p3.role': 'Fundadora del proyecto: definí la idea, el modelo de funcionamiento y los flujos de la app para dueños y paseadores.',
+      'p3.solution': 'Una app con dos roles. El paseador crea su perfil con paquetes y precios por duración, los barrios que atiende en un mapa y sus horarios; recibe solicitudes, gestiona su agenda y consulta sus ganancias, con una comisión que baja según los paseos completados en el mes. El dueño sigue el paseo en un mapa en vivo con una línea de tiempo y fotos.',
+      'p3.alt.logo': 'Logo de FurWay',
+      'p3.alt.onboarding': 'Pantalla de bienvenida de FurWay con registro y acceso con Google',
+      'p3.alt.roles': 'Selección de rol: dueño de mascota o paseador',
+      'p3.alt.zones': 'Perfil del paseador con los barrios que atiende marcados en un mapa de Manizales',
+      'p3.alt.panel': 'Panel del paseador con saldo, comisión del mes, solicitudes y agenda',
+      'p3.alt.fees': 'Tabla de comisiones escalonadas según los paseos completados en el mes',
+      'p3.caption.1': 'Bienvenida y registro',
+      'p3.caption.2': 'Elección de rol',
+      'p3.caption.3': 'Barrios que atiende el paseador',
+      'p3.caption.4': 'Panel del paseador',
+      'p3.caption.5': 'Comisión escalonada',
 
       // P4 · Aura Site Builder
       'p4.problem': 'Arrancar un sitio web implica tareas repetitivas antes de diseñar: definir el mapa del sitio, la estructura de páginas, los textos base y el SEO inicial.',
@@ -331,9 +343,21 @@
       'p2.aria.github': 'View the FurLife Luna repository on GitHub',
 
       // P3 · FurWay
-      'p3.problem': 'Finding someone you trust to walk your pet usually depends on informal recommendations.',
-      'p3.solution': 'A digital app that connects pet owners with dog walkers.',
-      'p3.note': 'In development. Technical details and screenshots will be published here when ready.',
+      'p3.type': 'Mobile app · Manizales',
+      'p3.problem': 'Finding someone you trust to walk your pet usually depends on informal recommendations, and owners don\'t know what happened during the walk.',
+      'p3.role': 'Project founder: I defined the idea, the business model and the app flows for owners and walkers.',
+      'p3.solution': 'An app with two roles. Walkers set up a profile with packages and prices by duration, the neighborhoods they cover on a map and their schedule; they receive requests, manage their agenda and track earnings, with a commission that drops as they complete more walks in the month. Owners follow the walk on a live map with a timeline and photos.',
+      'p3.alt.logo': 'FurWay logo',
+      'p3.alt.onboarding': 'FurWay welcome screen with sign-up and Google sign-in',
+      'p3.alt.roles': 'Role selection: pet owner or dog walker',
+      'p3.alt.zones': 'Walker profile with covered neighborhoods marked on a map of Manizales',
+      'p3.alt.panel': 'Walker dashboard with balance, monthly commission, requests and agenda',
+      'p3.alt.fees': 'Tiered commission table based on walks completed in the month',
+      'p3.caption.1': 'Welcome and sign-up',
+      'p3.caption.2': 'Choosing a role',
+      'p3.caption.3': 'Neighborhoods a walker covers',
+      'p3.caption.4': 'Walker dashboard',
+      'p3.caption.5': 'Tiered commission',
 
       // P4 · Aura Site Builder
       'p4.problem': 'Starting a website involves repetitive work before any design: defining the sitemap, page structure, base copy and initial SEO.',

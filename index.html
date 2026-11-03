@@ -373,38 +373,59 @@
         <!-- ============ 03 · FURWAY ============ -->
         <article class="case reveal" id="furway">
           <div class="case__media">
-            <div class="case__cover case__cover--soft" aria-hidden="true">
-              <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet">
-                <rect width="320" height="200" fill="#EDE6DC"/>
-                <path d="M70 140 C110 60 200 170 250 70" fill="none" stroke="#998574" stroke-width="1.6" stroke-dasharray="5 6"/>
-                <g transform="translate(70,140)"><circle r="18" fill="#F4EFE8" stroke="#211D1B" stroke-width="1.4"/><circle r="5" fill="#C9988F"/></g>
-                <g transform="translate(250,70)"><circle r="18" fill="#F4EFE8" stroke="#211D1B" stroke-width="1.4"/><circle r="5" fill="#8B7CB8"/></g>
-                <g font-family="JetBrains Mono, monospace" font-size="9" fill="#211D1B" letter-spacing="1.5" opacity=".7">
-                  <text x="40" y="178">OWNER</text><text x="226" y="40">WALKER</text>
-                </g>
-              </svg>
+            <div class="case__cover">
+              <img src="assets/img/furway-logo.webp" width="640" height="380" loading="lazy" decoding="async"
+                   data-i18n-alt="p3.alt.logo" alt="Logo de FurWay" />
             </div>
           </div>
 
           <div class="case__body">
             <div class="case__meta">
               <span class="status status--dev" data-i18n="status.dev">En desarrollo</span>
-              <span class="case__type">FurLife · PetTech</span>
+              <span class="case__type" data-i18n="p3.type">App móvil · Manizales</span>
             </div>
             <h3 class="case__title">FurWay</h3>
 
             <dl class="case__facts">
               <div>
                 <dt data-i18n="case.problem">Problema</dt>
-                <dd data-i18n="p3.problem">Encontrar a una persona de confianza que pasee a tu mascota suele depender de recomendaciones informales.</dd>
+                <dd data-i18n="p3.problem">Encontrar a una persona de confianza que pasee a tu mascota suele depender de recomendaciones informales, y el dueño no sabe qué pasó durante el paseo.</dd>
               </div>
               <div>
-                <dt data-i18n="case.solutionPlanned">Solución planteada</dt>
-                <dd data-i18n="p3.solution">Una aplicación digital que conecta a dueños de mascotas con paseadores.</dd>
+                <dt data-i18n="case.role">Mi participación</dt>
+                <dd data-i18n="p3.role">Fundadora del proyecto: definí la idea, el modelo de funcionamiento y los flujos de la app para dueños y paseadores.</dd>
+              </div>
+              <div>
+                <dt data-i18n="case.solution">Solución implementada</dt>
+                <dd data-i18n="p3.solution">Una app con dos roles. El paseador crea su perfil con paquetes y precios por duración, los barrios que atiende en un mapa y sus horarios; recibe solicitudes, gestiona su agenda y consulta sus ganancias, con una comisión que baja según los paseos completados en el mes. El dueño sigue el paseo en un mapa en vivo con una línea de tiempo y fotos.</dd>
               </div>
             </dl>
 
-            <p class="case__note" data-i18n="p3.note">Proyecto en desarrollo. Los detalles técnicos y capturas se publicarán aquí cuando estén listos.</p>
+            <details class="case__more">
+              <summary data-i18n="case.screens">Ver capturas</summary>
+              <div class="case__gallery case__gallery--phone">
+                <figure>
+                  <img src="assets/img/furway-onboarding.webp" width="480" height="1041" loading="lazy" decoding="async" data-i18n-alt="p3.alt.onboarding" alt="Pantalla de bienvenida de FurWay con registro y acceso con Google" />
+                  <figcaption data-i18n="p3.caption.1">Bienvenida y registro</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/img/furway-roles.webp" width="480" height="1041" loading="lazy" decoding="async" data-i18n-alt="p3.alt.roles" alt="Selección de rol: dueño de mascota o paseador" />
+                  <figcaption data-i18n="p3.caption.2">Elección de rol</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/img/furway-zonas.webp" width="480" height="1041" loading="lazy" decoding="async" data-i18n-alt="p3.alt.zones" alt="Perfil del paseador con los barrios que atiende marcados en un mapa de Manizales" />
+                  <figcaption data-i18n="p3.caption.3">Barrios que atiende el paseador</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/img/furway-panel.webp" width="480" height="1041" loading="lazy" decoding="async" data-i18n-alt="p3.alt.panel" alt="Panel del paseador con saldo, comisión del mes, solicitudes y agenda" />
+                  <figcaption data-i18n="p3.caption.4">Panel del paseador</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/img/furway-comisiones.webp" width="480" height="1041" loading="lazy" decoding="async" data-i18n-alt="p3.alt.fees" alt="Tabla de comisiones escalonadas según los paseos completados en el mes" />
+                  <figcaption data-i18n="p3.caption.5">Comisión escalonada</figcaption>
+                </figure>
+              </div>
+            </details>
           </div>
         </article>
 
