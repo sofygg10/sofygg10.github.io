@@ -95,12 +95,6 @@
       'case.repo': 'Repositorio',
       'case.site': 'Sitio web',
 
-      // P1 · AI Mail Assistant
-      'p1.problem': 'Leer, clasificar y priorizar correos a mano consume tiempo y hace que los mensajes importantes se pierdan entre los demás.',
-      'p1.role': 'Proyecto individual: definición del problema, diseño del flujo y elección de las integraciones. Parte de una experiencia previa: en Orbidi construí flujos en n8n para clasificar correos entrantes.',
-      'p1.solution': 'Un workflow en n8n que reciba los correos, los clasifique por categoría y urgencia con un modelo de IA, genere un resumen corto y cree una tarea cuando haga falta.',
-      'p1.note': 'Sin demo ni repositorio todavía: se publicarán cuando exista una primera versión funcional.',
-
       // P2 · FurLife Luna
       'p2.title': 'FurLife — Asistente “Luna”',
       'p2.problem': 'En el ecosistema FurLife (tecnología para el sector veterinario), los dueños de mascotas tienen dudas y citas que gestionar fuera del horario de atención, y olvidar una cita es común.',
@@ -323,12 +317,6 @@
       'case.screens': 'See screenshots',
       'case.repo': 'Repository',
       'case.site': 'Website',
-
-      // P1 · AI Mail Assistant
-      'p1.problem': 'Reading, sorting and prioritizing email by hand takes time, and important messages get lost among the rest.',
-      'p1.role': 'Solo project: problem definition, flow design and choice of integrations. It builds on previous work: at Orbidi I built n8n flows to classify incoming email.',
-      'p1.solution': 'An n8n workflow that receives emails, classifies them by category and urgency with an AI model, writes a short summary and creates a task when needed.',
-      'p1.note': 'No demo or repository yet: they\'ll be published once there is a first working version.',
 
       // P2 · FurLife Luna
       'p2.title': 'FurLife — “Luna” Assistant',
