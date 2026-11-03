@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sofygonzalez1012.github.io/sitemap.xml
+Sitemap: https://sofygg10.github.io/sitemap.xml

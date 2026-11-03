@@ -1,107 +1,57 @@
-# Sofía Gonzalez — Portafolio personal
+# Sofía González — Portafolio
 
-Portafolio profesional construido con **HTML + CSS + JavaScript puro**.
-Pensado para publicarse en **GitHub Pages**, funcionar offline y escalar
-con nuevos proyectos sin tocar la arquitectura.
+Portafolio profesional en **HTML + CSS + JavaScript puro**, publicado con
+GitHub Pages en <https://sofygg10.github.io/>. Sin frameworks ni build:
+cada push a `main` se publica tal cual.
 
-> Diseño anclado en el manual de marca *Aura Automations*:
-> paleta Lino · Rosa Arcilla · Tinta · Lavanda · Moca, con
-> tipografías **Cormorant Garamond**, **Hanken Grotesk** y **JetBrains Mono**.
+Diseño basado en el manual de marca *Aura* (paleta Lino · Rosa Arcilla ·
+Tinta · Lavanda · Moca; tipografías Hanken Grotesk, JetBrains Mono y
+Cormorant Garamond para acentos).
 
----
-
-## 📁 Estructura
+## Estructura
 
 ```
-site/
-├── index.html              ← contenido y secciones
-├── css/styles.css          ← sistema de marca, layout y animaciones
-├── js/main.js              ← typewriter, reveal, menú móvil, validación
+├── index.html          ← contenido (ES por defecto)
+├── css/styles.css      ← tokens, componentes y responsive
+├── js/main.js          ← i18n ES/EN, menú móvil, reveal, CV, formulario
 ├── assets/
-│   ├── img/profile.png     ← foto profesional (reemplazable)
-│   └── icons/              ← reservado para iconografía extra
-├── robots.txt
-├── .nojekyll               ← evita el procesamiento Jekyll en GitHub Pages
-└── README.md
+│   ├── img/            ← imágenes en WebP + og-image.jpg
+│   └── docs/           ← PDFs públicos (certificados, hoja de vida)
+├── robots.txt · sitemap.xml
+└── .nojekyll
 ```
 
----
+## Secciones
 
-## 🚀 Publicación en GitHub Pages
+Hero · Sobre mí · Habilidades · Proyectos (casos de estudio) ·
+Próximo proyecto (API en Python, en planificación) · Experiencia ·
+Formación y certificaciones · Contacto.
 
-1. Crea un repo nuevo en tu cuenta de GitHub (por ejemplo `portafolio`).
-2. Sube el contenido de la carpeta `site/` a la raíz del repo.
-3. Ve a **Settings → Pages**.
-4. En **Source**, selecciona la rama `main` y la carpeta `/ (root)`.
-5. Guarda. En unos minutos tendrás tu sitio en
-   `https://<tu-usuario>.github.io/<tu-repo>/`.
+## Cómo editar
 
-> Si quieres que viva en `https://<tu-usuario>.github.io/` (sin subruta),
-> nombra el repo exactamente `<tu-usuario>.github.io`.
+**Textos (bilingüe):** cada texto visible tiene un atributo `data-i18n*`
+cuya clave está en `js/main.js`, dentro de `I18N.es` **y** `I18N.en`.
+Si agregas o cambias un texto, actualiza la clave en ambos idiomas.
 
----
+**Proyecto nuevo:** duplica un `<article class="case">` en `#projects`.
+Cada caso tiene estado (`status--plan`, `status--dev`, `status--proto`,
+`status--live`), Problema, Mi participación, Solución, tecnologías,
+capturas opcionales (`<details class="case__more">`) y enlaces.
+Regla: no publicar métricas ni funcionalidades que no existan.
 
-## ✏️ Personalización rápida
+**Hoja de vida:** sube el PDF como
+`assets/docs/hoja-de-vida-sofia-gonzalez.pdf`. Mientras no exista, los
+botones de descarga llevan a LinkedIn automáticamente.
 
-| Qué cambiar           | Dónde                              |
-|-----------------------|------------------------------------|
-| Tu nombre y cargo     | `index.html` → sección `.hero`     |
-| Cargos rotativos      | `js/main.js` → array `ROLES`       |
-| Servicios             | `index.html` → sección `#services` |
-| Stack                 | `index.html` → sección `#stack`    |
-| Proyectos             | `index.html` → sección `#projects` |
-| Próximos proyectos    | `index.html` → sección `.upcoming` |
-| Trayectoria           | `index.html` → sección `#journey`  |
-| Contactos / redes     | `index.html` → sección `#contact`  |
-| Foto profesional      | `assets/img/profile.png`           |
-| Colores y tipografías | `css/styles.css` → bloque `1 · TOKENS` |
+**Imágenes:** usa WebP (máx. ~1400 px de ancho) e incluye `width`,
+`height`, `loading="lazy"` y un `alt` descriptivo.
 
-### Agregar un proyecto nuevo
+**Privacidad:** antes de publicar un PDF, elimina cédula y teléfono.
 
-Duplica un `<article class="project">` dentro de `<div class="projects">`
-y reemplaza imagen, título, descripción, lista de tecnologías y enlaces a
-demo y GitHub. Cada proyecto incluye un `<details>` desplegable con
-funciones, objetivos, retos y resultados.
+## Accesibilidad y rendimiento
 
-### Conectar el formulario de contacto
+HTML semántico, enlace "saltar al contenido", foco visible, contraste AA
+en textos pequeños, `prefers-reduced-motion`, imágenes WebP con
+dimensiones declaradas y datos estructurados `Person` (JSON-LD).
 
-El JS valida los campos en el cliente. Para enviar mensajes reales sin
-backend, conéctalo a un servicio como **Formspree**, **Getform** o
-**Web3Forms**:
-
-```html
-<form id="contactForm" action="https://formspree.io/f/XXXX" method="POST" novalidate>
-```
-
----
-
-## 🎨 Sistema de marca
-
-```css
---lino:    #F4EFE8;  /* base */
---rosa:    #DEB6AE;  /* acento */
---tinta:   #211D1B;  /* texto / estructura */
---lavanda: #B2A6D4;  /* IA / automatización */
---moca:    #998574;  /* neutral de apoyo */
-```
-
-Tipografías cargadas desde Google Fonts (con fallback a sistema si no hay
-conexión). Si necesitas 100 % offline, descarga los WOFF2 de las tres
-familias y agrégalas como `@font-face` en `styles.css`.
-
----
-
-## ♿ Accesibilidad y rendimiento
-
-- HTML semántico (`header`, `nav`, `main`, `section`, `article`, `footer`).
-- Etiquetas `aria-*` en menú, formulario y elementos decorativos.
-- Imagen del hero con `alt` descriptivo, decoración con `aria-hidden`.
-- `prefers-reduced-motion` desactiva animaciones para usuarios sensibles.
-- Sin frameworks pesados: HTML + CSS + un único `main.js` con `defer`.
-- `meta description`, Open Graph y favicon SVG inline para que cargue sin red.
-
----
-
-## 📜 Licencia
-
-Personal · 2026 · Sofía Gonzalez García
+© 2026 Sofía González García
