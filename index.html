@@ -375,6 +375,71 @@
 
       <div class="cases">
 
+        <!-- ============ SOFI JOB COPILOT ============ -->
+        <article class="case reveal" id="job-copilot">
+          <div class="case__media">
+            <div class="case__cover">
+              <img src="assets/img/jobcopilot-dashboard.webp" width="1400" height="875" loading="lazy" decoding="async"
+                   data-i18n-alt="p8.alt.dashboard" alt="Inicio de Sofi Job Copilot con estadísticas de búsqueda y las vacantes con mejor match del día" />
+            </div>
+          </div>
+
+          <div class="case__body">
+            <div class="case__meta">
+              <span class="status status--proto" data-i18n="status.proto">Prototipo funcional</span>
+              <span class="case__type" data-i18n="p8.type">Proyecto propio · App web full-stack</span>
+            </div>
+            <h3 class="case__title">Sofi Job Copilot</h3>
+
+            <dl class="case__facts">
+              <div>
+                <dt data-i18n="case.problem">Problema</dt>
+                <dd data-i18n="p8.problem">Buscar empleo implica revisar decenas de ofertas en varios portales, adivinar cuáles encajan con tu perfil y reescribir el CV y la carta para cada una.</dd>
+              </div>
+              <div>
+                <dt data-i18n="case.role">Mi participación</dt>
+                <dd data-i18n="p8.role">Proyecto propio de principio a fin: backend, base de datos, motor de matching, integración con fuentes de empleo y con IA, e interfaz.</dd>
+              </div>
+              <div>
+                <dt data-i18n="case.features">Funcionalidades desarrolladas</dt>
+                <dd data-i18n-html="p8.solution">Trae vacantes remotas reales desde las APIs de Remotive, RemoteOK y Jooble, e importa cualquier oferta pegando su enlace o texto, sin entrar a los portales con la cuenta del usuario. Un motor de matching puntúa cada vacante (skills, experiencia, modalidad, idioma, nivel y salario) y explica <strong>por qué encaja y qué falta</strong>. Prepara la candidatura (CV recomendado, resumen, carta y respuestas) solo con información real, con DeepSeek como IA opcional y respaldo local con plantillas. Incluye un tablero Kanban de seguimiento y un panel de uso y costo de la IA.</dd>
+              </div>
+            </dl>
+
+            <ul class="case__tech" data-i18n-aria-label="case.tech" aria-label="Tecnologías">
+              <li>Python</li><li>FastAPI</li><li>SQLAlchemy</li><li>SQLite</li><li>Pydantic</li><li>REST API</li><li>DeepSeek API</li><li>JavaScript</li><li>HTML</li><li>CSS</li>
+            </ul>
+
+            <p class="case__note" data-i18n="p8.note">Funciona en local; todavía no está publicado ni tiene repositorio público.</p>
+
+            <details class="case__more">
+              <summary data-i18n="case.screens">Ver capturas</summary>
+              <div class="case__gallery">
+                <figure>
+                  <img src="assets/img/jobcopilot-vacantes.webp" width="1400" height="875" loading="lazy" decoding="async"
+                       data-i18n-alt="p8.alt.jobs" alt="Listado de vacantes ordenadas por match, con filtros por categoría y botones para pegar una vacante o buscar vacantes reales" />
+                  <figcaption data-i18n="p8.caption.1">Vacantes ordenadas por match</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/img/jobcopilot-match.webp" width="840" height="720" loading="lazy" decoding="async"
+                       data-i18n-alt="p8.alt.match" alt="Desglose del match de una vacante por skills, experiencia, modalidad, idioma, nivel y salario, con razones de encaje y lo que falta" />
+                  <figcaption data-i18n="p8.caption.2">Desglose del match: por qué encajas y qué falta</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/img/jobcopilot-candidatura.webp" width="805" height="660" loading="lazy" decoding="async"
+                       data-i18n-alt="p8.alt.prepare" alt="Candidatura preparada con recomendaciones para adaptar el CV a la vacante" />
+                  <figcaption data-i18n="p8.caption.3">Candidatura preparada con IA</figcaption>
+                </figure>
+                <figure>
+                  <img src="assets/img/jobcopilot-seguimiento.webp" width="1400" height="875" loading="lazy" decoding="async"
+                       data-i18n-alt="p8.alt.tracking" alt="Tablero Kanban de seguimiento con columnas Encontrada y Preparando" />
+                  <figcaption data-i18n="p8.caption.4">Seguimiento tipo Kanban</figcaption>
+                </figure>
+              </div>
+            </details>
+          </div>
+        </article>
+
         <!-- ============ FURLIFE · LUNA ============ -->
         <article class="case reveal" id="furlife-luna">
           <div class="case__media">
@@ -668,12 +733,12 @@
         </li>
         <li class="ability">
           <span class="ability__k">Python</span>
-          <p data-i18n="auto.python">Scripts y análisis de datos; lo trabajé en el bootcamp de Inteligencia Artificial de MinTIC.</p>
-          <a class="ability__link" href="#education" data-i18n="auto.python.link">Ver certificación</a>
+          <p data-i18n="auto.python">Backend con FastAPI, SQLAlchemy y Pydantic; también análisis de datos en el bootcamp de IA de MinTIC.</p>
+          <a class="ability__link" href="#job-copilot" data-i18n="auto.python.link">Ver Sofi Job Copilot</a>
         </li>
         <li class="ability">
           <span class="ability__k">SQL</span>
-          <p data-i18n="auto.sql">Consultas y bases de datos relacionales.</p>
+          <p data-i18n="auto.sql">Consultas y modelado de bases de datos relacionales; SQLite con SQLAlchemy en Sofi Job Copilot.</p>
         </li>
       </ul>
 

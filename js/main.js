@@ -147,6 +147,22 @@
       'case.site': 'Sitio web',
       'case.demo': 'Ver demo',
 
+      // P8 · Sofi Job Copilot
+      'p8.type': 'Proyecto propio · App web full-stack',
+      'p8.problem': 'Buscar empleo implica revisar decenas de ofertas en varios portales, adivinar cuáles encajan con tu perfil y reescribir el CV y la carta para cada una.',
+      'p8.role': 'Proyecto propio de principio a fin: backend, base de datos, motor de matching, integración con fuentes de empleo y con IA, e interfaz.',
+      'p8.solution': 'Trae vacantes remotas reales desde las APIs de Remotive, RemoteOK y Jooble, e importa cualquier oferta pegando su enlace o texto, sin entrar a los portales con la cuenta del usuario. Un motor de matching puntúa cada vacante (skills, experiencia, modalidad, idioma, nivel y salario) y explica <strong>por qué encaja y qué falta</strong>. Prepara la candidatura (CV recomendado, resumen, carta y respuestas) solo con información real, con DeepSeek como IA opcional y respaldo local con plantillas. Incluye un tablero Kanban de seguimiento y un panel de uso y costo de la IA.',
+      'p8.note': 'Funciona en local; todavía no está publicado ni tiene repositorio público.',
+      'p8.alt.dashboard': 'Inicio de Sofi Job Copilot con estadísticas de búsqueda y las vacantes con mejor match del día',
+      'p8.alt.jobs': 'Listado de vacantes ordenadas por match, con filtros por categoría y botones para pegar una vacante o buscar vacantes reales',
+      'p8.alt.match': 'Desglose del match de una vacante por skills, experiencia, modalidad, idioma, nivel y salario, con razones de encaje y lo que falta',
+      'p8.alt.prepare': 'Candidatura preparada con recomendaciones para adaptar el CV a la vacante',
+      'p8.alt.tracking': 'Tablero Kanban de seguimiento con columnas Encontrada y Preparando',
+      'p8.caption.1': 'Vacantes ordenadas por match',
+      'p8.caption.2': 'Desglose del match: por qué encajas y qué falta',
+      'p8.caption.3': 'Candidatura preparada con IA',
+      'p8.caption.4': 'Seguimiento tipo Kanban',
+
       // P2 · FurLife Luna
       'p2.type': 'FurLife · Tecnología veterinaria',
       'p2.title': 'FurLife — Asistente “Luna”',
@@ -208,9 +224,9 @@
       'auto.integrations.k': 'Integraciones',
       'auto.integrations': 'Conectar servicios y herramientas mediante APIs REST, webhooks y JSON, como los flujos de clasificación de correos que hice en Creative Studios.',
       'auto.integrations.link': 'Ver experiencia',
-      'auto.python': 'Scripts y análisis de datos; lo trabajé en el bootcamp de Inteligencia Artificial de MinTIC.',
-      'auto.python.link': 'Ver certificación',
-      'auto.sql': 'Consultas y bases de datos relacionales.',
+      'auto.python': 'Backend con FastAPI, SQLAlchemy y Pydantic; también análisis de datos en el bootcamp de IA de MinTIC.',
+      'auto.python.link': 'Ver Sofi Job Copilot',
+      'auto.sql': 'Consultas y modelado de bases de datos relacionales; SQLite con SQLAlchemy en Sofi Job Copilot.',
       'auto.github': 'Más código en GitHub',
       'auto.github.aria': 'Ver mi perfil de GitHub (abre en una pestaña nueva)',
 
@@ -375,6 +391,22 @@
       'case.site': 'Website',
       'case.demo': 'View demo',
 
+      // P8 · Sofi Job Copilot
+      'p8.type': 'Personal project · Full-stack web app',
+      'p8.problem': 'Job hunting means going through dozens of postings on several sites, guessing which ones fit your profile and rewriting your résumé and cover letter for each one.',
+      'p8.role': 'Personal project, end to end: backend, database, matching engine, job-source and AI integrations, and the interface.',
+      'p8.solution': 'It pulls real remote jobs from the Remotive, RemoteOK and Jooble APIs, and imports any posting from its link or text without logging into job sites with the user\'s account. A matching engine scores each job (skills, experience, work mode, language, seniority and salary) and explains <strong>why it fits and what is missing</strong>. It prepares the application (recommended résumé, summary, cover letter and answers) using only real information, with DeepSeek as an optional AI layer and a local template fallback. It also has a Kanban tracking board and an AI usage and cost panel.',
+      'p8.note': 'Runs locally; not published yet and no public repository.',
+      'p8.alt.dashboard': 'Sofi Job Copilot home with search statistics and the day\'s best-matching jobs',
+      'p8.alt.jobs': 'Job list sorted by match, with category filters and buttons to paste a job or fetch real jobs',
+      'p8.alt.match': 'Match breakdown for a job by skills, experience, work mode, language, seniority and salary, with fit reasons and gaps',
+      'p8.alt.prepare': 'Prepared application with recommendations to tailor the résumé to the job',
+      'p8.alt.tracking': 'Kanban tracking board with Found and Preparing columns',
+      'p8.caption.1': 'Jobs sorted by match',
+      'p8.caption.2': 'Match breakdown: why it fits and what is missing',
+      'p8.caption.3': 'Application prepared with AI',
+      'p8.caption.4': 'Kanban tracking',
+
       // P2 · FurLife Luna
       'p2.type': 'FurLife · Veterinary tech',
       'p2.title': 'FurLife — “Luna” Assistant',
@@ -436,9 +468,9 @@
       'auto.integrations.k': 'Integrations',
       'auto.integrations': 'Connecting services and tools through REST APIs, webhooks and JSON, like the email-classification flows I built at Creative Studios.',
       'auto.integrations.link': 'See experience',
-      'auto.python': 'Scripts and data analysis; I worked with it in the MinTIC Artificial Intelligence bootcamp.',
-      'auto.python.link': 'See certification',
-      'auto.sql': 'Queries and relational databases.',
+      'auto.python': 'Backend with FastAPI, SQLAlchemy and Pydantic; plus data analysis in the MinTIC AI bootcamp.',
+      'auto.python.link': 'See Sofi Job Copilot',
+      'auto.sql': 'Queries and relational database modeling; SQLite with SQLAlchemy in Sofi Job Copilot.',
       'auto.github': 'More code on GitHub',
       'auto.github.aria': 'View my GitHub profile (opens in a new tab)',
 
