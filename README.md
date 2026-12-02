@@ -23,9 +23,13 @@ Cormorant Garamond para acentos).
 
 ## Secciones
 
-Hero · Sobre mí · Habilidades · Proyectos (casos de estudio) ·
-Próximo proyecto (API en Python, en planificación) · Experiencia ·
+Hero (perfil + resumen rápido) · Experiencia (Orbidi destacado) ·
+Habilidades · Proyectos (casos de estudio) · Automatización y desarrollo ·
 Formación y certificaciones · Contacto.
+
+Posicionamiento: **WordPress Developer & Web Implementation Specialist**.
+En `index.html` hay una plantilla comentada para añadir proyectos demo de
+WordPress / Elementor dentro de `#projects`.
 
 ## Cómo editar
 

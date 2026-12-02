@@ -7,20 +7,26 @@
   <!-- ============================================================
        SEO
        ============================================================ -->
-  <title data-i18n="meta.title">Sofía González · Automation &amp; Software Developer · Python · APIs · n8n</title>
-  <meta name="description" data-i18n-content="meta.description" content="Portafolio de Sofía González: automatización de procesos con n8n, integración de APIs REST y webhooks, desarrollo web y crecimiento hacia el desarrollo backend con Python y SQL." />
+  <title data-i18n="meta.title">Sofía González · WordPress Developer &amp; Web Implementation Specialist</title>
+  <meta name="description" data-i18n-content="meta.description" content="Sofía González, WordPress Developer y Web Implementation Specialist en Colombia. Implementación de sitios con WordPress, Elementor, Crocoblock y WooCommerce, hosting, migraciones, SEO y automatización. Disponible para trabajo remoto." />
   <meta name="author" content="Sofía González García" />
   <meta name="theme-color" content="#211D1B" />
   <link rel="canonical" href="https://sofygg10.github.io/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://sofygg10.github.io/" />
-  <meta property="og:title" data-i18n-content="meta.og.title" content="Sofía González — Automation &amp; Software Developer" />
-  <meta property="og:description" data-i18n-content="meta.og.description" content="Automatización con n8n, integración de APIs y desarrollo web. Creciendo hacia el desarrollo backend con Python." />
+  <meta property="og:site_name" content="Sofía González" />
+  <meta property="og:locale" content="es_CO" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:title" data-i18n-content="meta.og.title" content="Sofía González — WordPress Developer &amp; Web Implementation Specialist" />
+  <meta property="og:description" data-i18n-content="meta.og.description" content="Implementación web con WordPress, Elementor, Crocoblock y WooCommerce, con SEO, analítica y automatización. Disponible para trabajo remoto." />
   <meta property="og:image" content="https://sofygg10.github.io/assets/img/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Sofía González — WordPress Developer &amp; Web Implementation Specialist" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sofía González — WordPress Developer &amp; Web Implementation Specialist" />
+  <meta name="twitter:image" content="https://sofygg10.github.io/assets/img/og-image.jpg" />
 
   <script type="application/ld+json">
   {
@@ -29,14 +35,14 @@
     "name": "Sofía González García",
     "url": "https://sofygg10.github.io/",
     "image": "https://sofygg10.github.io/assets/img/profile.webp",
-    "jobTitle": "Automation & Software Developer",
+    "jobTitle": "WordPress Developer & Web Implementation Specialist",
     "email": "mailto:sofygonzalez1012@gmail.com",
     "address": { "@type": "PostalAddress", "addressLocality": "Manizales", "addressCountry": "CO" },
     "alumniOf": [
       { "@type": "CollegeOrUniversity", "name": "Universidad de Manizales" },
       { "@type": "CollegeOrUniversity", "name": "Universidad Autónoma de Manizales" }
     ],
-    "knowsAbout": ["Python", "JavaScript", "PHP", "n8n", "REST APIs", "Webhooks", "SQL", "WordPress"],
+    "knowsAbout": ["WordPress", "Elementor", "Crocoblock", "WooCommerce", "HTML", "CSS", "JavaScript", "Responsive design", "Technical SEO", "Web analytics", "cPanel", "DNS", "Website migration", "n8n", "REST APIs", "Python", "SQL"],
     "sameAs": [
       "https://www.linkedin.com/in/sofia-gonzalez-63b192244/",
       "https://github.com/sofygg10"
@@ -51,6 +57,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
+  <link rel="preload" as="image" href="assets/img/profile.webp" type="image/webp" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
@@ -71,10 +78,10 @@
     </a>
 
     <nav class="nav__menu" id="navMenu" data-i18n-aria-label="nav.aria.menu" aria-label="Navegación principal">
-      <a href="#about" data-i18n="nav.about">Sobre mí</a>
+      <a href="#experience" data-i18n="nav.experience">Experiencia</a>
       <a href="#skills" data-i18n="nav.skills">Habilidades</a>
       <a href="#projects" data-i18n="nav.projects">Proyectos</a>
-      <a href="#experience" data-i18n="nav.experience">Experiencia</a>
+      <a href="#automation" data-i18n="nav.automation">Automatización</a>
       <a href="#education" data-i18n="nav.education">Formación</a>
       <a href="#contact" class="nav__cta" data-i18n="nav.contact">Contacto</a>
 
@@ -95,167 +102,274 @@
     <!-- ============================================================
          HERO
          ============================================================ -->
-    <section class="hero" id="hero">
+    <section class="hero" id="hero" aria-labelledby="hero-title">
       <div class="hero__grid">
         <div class="hero__copy">
           <p class="hero__eyebrow">
-            <span class="hero__avatar"><img src="assets/img/profile.webp" alt="" width="40" height="40" /></span>
+            <span class="hero__avatar"><img src="assets/img/profile.webp" alt="" width="44" height="44" fetchpriority="high" /></span>
             <span>
               <strong>Sofía González</strong>
-              <span class="hero__status"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.status">Manizales, CO · abierta a oportunidades</span></span>
+              <span class="hero__status"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.status">Disponible para trabajo remoto · Colombia (UTC−5)</span></span>
             </span>
           </p>
 
-          <h1 class="hero__title" data-i18n-html="hero.title">Construyo soluciones digitales que <em>conectan sistemas</em> y automatizan procesos.</h1>
+          <h1 class="hero__title" id="hero-title">WordPress Developer &amp; <em>Web Implementation</em> Specialist</h1>
 
-          <p class="hero__role">Automation &amp; Software Developer <span aria-hidden="true">|</span> Python <span aria-hidden="true">|</span> APIs <span aria-hidden="true">|</span> n8n <span aria-hidden="true">|</span> SQL</p>
+          <p class="hero__pitch" data-i18n="hero.pitch">Especialista en implementación web con experiencia construyendo y optimizando sitios web mediante WordPress, Elementor y herramientas de desarrollo frontend. Combino conocimientos técnicos, SEO y automatización para crear experiencias digitales funcionales y eficientes.</p>
 
-          <p class="hero__pitch" data-i18n="hero.pitch">Me interesa desarrollar soluciones tecnológicas que simplifiquen procesos, conecten herramientas y transformen ideas en productos funcionales. Combino experiencia en desarrollo web, automatización e integración de sistemas.</p>
+          <ul class="hero__stack" data-i18n-aria-label="hero.stack.aria" aria-label="Tecnologías principales">
+            <li>WordPress</li><li>Elementor</li><li>Crocoblock</li><li>WooCommerce</li><li>HTML · CSS · JS</li>
+          </ul>
 
           <div class="hero__cta">
             <a href="#projects" class="btn btn--primary">
-              <span data-i18n="cta.projects">Explorar proyectos</span>
+              <span data-i18n="cta.projects">Ver proyectos</span>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14M13 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
             <a href="assets/docs/hoja-de-vida-sofia-gonzalez.pdf" class="btn btn--ghost js-cv" download>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              <span data-i18n="cta.cv">Descargar hoja de vida</span>
+              <span data-i18n="cta.cv">Descargar CV</span>
             </a>
-            <a href="#contact" class="btn btn--text" data-i18n="cta.contact">Contactarme</a>
+            <a href="https://www.linkedin.com/in/sofia-gonzalez-63b192244/" class="btn btn--text" target="_blank" rel="noopener" data-i18n-aria-label="cta.linkedin.aria" aria-label="Perfil de LinkedIn (abre en una pestaña nueva)">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" stroke-width="1.7"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 014 0v4M12 10v7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+              <span>LinkedIn</span>
+            </a>
           </div>
         </div>
 
-        <!-- Elemento gráfico: un flujo que conecta sistemas (ilustrativo) -->
-        <figure class="flow" role="img" data-i18n-aria-label="hero.flow.aria" aria-label="Ilustración de un flujo que conecta un webhook, un workflow en n8n, una API REST, una base de datos SQL y una notificación">
+        <!-- Elemento gráfico: el proceso de implementación de un sitio (ilustrativo) -->
+        <figure class="flow" role="img" data-i18n-aria-label="hero.flow.aria" aria-label="Ilustración del proceso de implementación de un sitio: diseño entregado, construcción en WordPress y Elementor, funcionalidades con Crocoblock y WooCommerce, ajuste responsive, SEO y analítica, y revisión de calidad antes de publicar">
           <div class="flow__bar" aria-hidden="true">
             <span class="flow__dots"><i></i><i></i><i></i></span>
-            <span class="flow__file">workflow.json</span>
+            <span class="flow__file">site-launch.checklist</span>
           </div>
           <ol class="flow__nodes" aria-hidden="true">
-            <li class="flow__node"><span class="flow__k">trigger</span><span class="flow__v">Webhook · POST</span></li>
-            <li class="flow__node"><span class="flow__k">process</span><span class="flow__v">n8n · Python</span></li>
-            <li class="flow__node"><span class="flow__k">integrate</span><span class="flow__v">REST API · JSON</span></li>
-            <li class="flow__node"><span class="flow__k">store</span><span class="flow__v">SQL</span></li>
-            <li class="flow__node flow__node--done"><span class="flow__k">notify</span><span class="flow__v">Email <span class="flow__ok">✓</span></span></li>
+            <li class="flow__node"><span class="flow__k">design</span><span class="flow__v" data-i18n="hero.flow.design">Diseño entregado</span></li>
+            <li class="flow__node"><span class="flow__k">build</span><span class="flow__v">WordPress · Elementor</span></li>
+            <li class="flow__node"><span class="flow__k">dynamic</span><span class="flow__v">Crocoblock · WooCommerce</span></li>
+            <li class="flow__node"><span class="flow__k">responsive</span><span class="flow__v">Mobile · Tablet · Desktop</span></li>
+            <li class="flow__node"><span class="flow__k">optimize</span><span class="flow__v" data-i18n="hero.flow.optimize">SEO · Analítica</span></li>
+            <li class="flow__node flow__node--done"><span class="flow__k">qa</span><span class="flow__v"><span data-i18n="hero.flow.qa">Accesibilidad · QA</span> <span class="flow__ok">✓</span></span></li>
           </ol>
         </figure>
       </div>
+
+      <!-- Respuestas rápidas para quien revisa el perfil -->
+      <dl class="glance">
+        <div>
+          <dt data-i18n="glance.role.k">Último cargo</dt>
+          <dd data-i18n="glance.role.v">Web Implementer · Orbidi</dd>
+        </div>
+        <div>
+          <dt data-i18n="glance.exp.k">Experiencia web</dt>
+          <dd data-i18n="glance.exp.v">Desde 2022 · WordPress, front-end y SEO</dd>
+        </div>
+        <div>
+          <dt data-i18n="glance.edu.k">Formación</dt>
+          <dd data-i18n="glance.edu.v">Ingeniería en Sistemas · 9.º semestre</dd>
+        </div>
+        <div>
+          <dt data-i18n="glance.lang.k">Idiomas</dt>
+          <dd data-i18n="glance.lang.v">Español nativo · Inglés B1–B2</dd>
+        </div>
+      </dl>
     </section>
 
 
     <!-- ============================================================
-         SOBRE MÍ
+         01 · EXPERIENCIA
          ============================================================ -->
-    <section class="section" id="about">
+    <section class="section" id="experience" aria-labelledby="exp-title">
       <header class="section__head reveal">
-        <span class="section__num" data-i18n="about.num">01 · Sobre mí</span>
-        <h2 class="section__title" data-i18n="about.title">Del desarrollo web a la integración de sistemas.</h2>
+        <span class="section__num" data-i18n="exp.num">01 · Experiencia</span>
+        <h2 class="section__title" id="exp-title" data-i18n-html="exp.title">Implementación web en <em>entornos reales</em>.</h2>
       </header>
 
-      <div class="about reveal">
-        <div class="about__photo">
-          <img src="assets/img/profile.webp" width="320" height="320" loading="lazy" decoding="async" data-i18n-alt="about.photo.alt" alt="Retrato de Sofía González" />
+      <!-- Rol principal: Orbidi -->
+      <article class="feature reveal" aria-labelledby="orbidi-role">
+        <div class="feature__head">
+          <div>
+            <p class="feature__org">Orbidi <span class="feature__date" data-i18n="exp.1.date">Mar 2025 – Jun 2026</span></p>
+            <h3 class="feature__role" id="orbidi-role">Web Implementer</h3>
+          </div>
+          <ul class="case__tech feature__tech" data-i18n-aria-label="case.tech" aria-label="Tecnologías">
+            <li>WordPress</li><li>Elementor</li><li>Crocoblock</li><li>WooCommerce</li><li>HTML</li><li>CSS</li><li>JavaScript</li><li>cPanel</li><li>n8n</li>
+          </ul>
         </div>
 
-        <div class="about__text">
-          <p data-i18n-html="about.p1">Soy <strong>tecnóloga en Análisis y Desarrollo de Sistemas de Información</strong> y estudio noveno semestre de <strong>Ingeniería en Sistemas</strong> en la Universidad de Manizales.</p>
-          <p data-i18n-html="about.p2">Mi experiencia empezó en la web. En <strong>Creative Studios</strong> hice mi práctica y luego trabajé como desarrolladora front-end y analista SEO, ajustando código, rendimiento y estructura de sitios en producción. En <strong>Orbidi</strong> implementé sitios con WordPress y Crocoblock, administré hosting, DNS y migraciones, y construí flujos en n8n que conectan el CMS, el correo y otras herramientas mediante APIs y webhooks.</p>
-          <p data-i18n-html="about.p3">Ese trabajo me mostró qué es lo que más disfruto: entender cómo se mueve la información entre sistemas y escribir la lógica que la conecta. Por eso hoy oriento mi carrera hacia la <strong>automatización, la integración de APIs y el desarrollo backend con Python y SQL</strong>, y construyo proyectos propios para practicarlo.</p>
+        <p class="feature__summary" data-i18n="exp.1.summary">Implementaba sitios web a partir de diseños previamente entregados, desarrollando las páginas de forma independiente: desde la construcción en WordPress hasta la configuración técnica, la optimización y la revisión final antes de publicar.</p>
 
-          <dl class="about__facts">
-            <div>
-              <dt data-i18n="about.fact.now.k">Hoy</dt>
-              <dd data-i18n="about.fact.now.v">Automatización con n8n, APIs REST, webhooks y desarrollo web</dd>
-            </div>
-            <div>
-              <dt data-i18n="about.fact.next.k">Hacia dónde voy</dt>
-              <dd data-i18n="about.fact.next.v">Python, backend, integraciones y desarrollo de software</dd>
-            </div>
-            <div>
-              <dt data-i18n="about.fact.roles.k">Roles que busco</dt>
-              <dd data-i18n="about.fact.roles.v">Python Developer Jr. · Automation Developer · Analista de Integraciones y APIs · Backend / Software Developer Jr.</dd>
-            </div>
-          </dl>
+        <div class="feature__grid">
+          <section class="duty">
+            <h4 class="duty__title"><span class="duty__n" aria-hidden="true">01</span><span data-i18n="exp.1.g1.t">Construcción</span></h4>
+            <ul class="duty__list">
+              <li data-i18n="exp.1.g1.l1">Implementación de sitios web a partir de diseños entregados.</li>
+              <li data-i18n="exp.1.g1.l2">Desarrollo independiente de páginas con WordPress y Elementor.</li>
+              <li data-i18n="exp.1.g1.l3">Funcionalidades y contenido dinámico con Crocoblock.</li>
+              <li data-i18n="exp.1.g1.l4">Adaptación de los diseños a distintos dispositivos y resoluciones.</li>
+            </ul>
+          </section>
+
+          <section class="duty">
+            <h4 class="duty__title"><span class="duty__n" aria-hidden="true">02</span><span data-i18n="exp.1.g2.t">E-commerce e integraciones</span></h4>
+            <ul class="duty__list">
+              <li data-i18n="exp.1.g2.l1">Implementación de tiendas online con WooCommerce.</li>
+              <li data-i18n="exp.1.g2.l2">Configuración de plugins e integraciones.</li>
+              <li data-i18n="exp.1.g2.l3">Ajustes de código con HTML, CSS y JavaScript.</li>
+              <li data-i18n="exp.1.g2.l4">Flujos en n8n para interceptar excepciones del CMS y clasificar correos entrantes.</li>
+            </ul>
+          </section>
+
+          <section class="duty">
+            <h4 class="duty__title"><span class="duty__n" aria-hidden="true">03</span><span data-i18n="exp.1.g3.t">Infraestructura</span></h4>
+            <ul class="duty__list">
+              <li data-i18n="exp.1.g3.l1">Gestión de hosting y cPanel.</li>
+              <li data-i18n="exp.1.g3.l2">Migraciones de sitios web.</li>
+              <li data-i18n="exp.1.g3.l3">Configuración de dominios y zonas DNS (registros A, CNAME y TXT).</li>
+            </ul>
+          </section>
+
+          <section class="duty">
+            <h4 class="duty__title"><span class="duty__n" aria-hidden="true">04</span><span data-i18n="exp.1.g4.t">Calidad y lanzamiento</span></h4>
+            <ul class="duty__list">
+              <li data-i18n="exp.1.g4.l1">Implementación y vinculación de herramientas de analítica.</li>
+              <li data-i18n="exp.1.g4.l2">Ajustes SEO y optimización de los sitios.</li>
+              <li data-i18n="exp.1.g4.l3">Revisión de accesibilidad, funcionamiento y calidad antes de publicar.</li>
+            </ul>
+          </section>
         </div>
-      </div>
+
+        <div class="feature__proof">
+          <h4 class="feature__proof-title" data-i18n="exp.1.proof.t">Capacidades demostradas</h4>
+          <ul class="proof">
+            <li><strong data-i18n="exp.1.proof.1.t">Autonomía técnica</strong><span data-i18n="exp.1.proof.1.d">Desarrollo de páginas de forma independiente, del diseño entregado al sitio funcionando.</span></li>
+            <li><strong data-i18n="exp.1.proof.2.t">Fidelidad al diseño</strong><span data-i18n="exp.1.proof.2.d">Traducir un diseño a WordPress manteniéndolo consistente en móvil, tablet y escritorio.</span></li>
+            <li><strong data-i18n="exp.1.proof.3.t">Ciclo completo del sitio</strong><span data-i18n="exp.1.proof.3.d">Construcción, hosting, migración, SEO, analítica y control de calidad en un mismo flujo de trabajo.</span></li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Experiencia previa -->
+      <h3 class="section__subtitle reveal" data-i18n="exp.prev">Experiencia previa</h3>
+      <ol class="jobs">
+        <li class="job reveal">
+          <div class="job__side">
+            <span class="job__date" data-i18n="exp.2.date">Sep 2022 – Sep 2024</span>
+            <span class="job__org">Creative Studios S.A.S.</span>
+          </div>
+          <div class="job__main">
+            <h4 class="job__role" data-i18n="exp.2.role">Desarrolladora Web Front-End / Analista SEO</h4>
+            <ul class="job__list">
+              <li data-i18n="exp.2.l1">Desarrollé y ajusté código front-end en HTML, CSS y JavaScript para sitios en producción.</li>
+              <li data-i18n="exp.2.l2">Realicé auditorías técnicas de rendimiento, indexabilidad y arquitectura web con Screaming Frog, Ahrefs y Semrush.</li>
+              <li data-i18n="exp.2.l3">Optimicé velocidad de carga y estructura semántica de los sitios.</li>
+              <li data-i18n="exp.2.l4">Administré y mantuve sitios en WordPress y Wix.</li>
+            </ul>
+            <ul class="job__tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>WordPress</li><li data-i18n="exp.tag.seo">SEO técnico</li></ul>
+          </div>
+        </li>
+
+        <li class="job reveal">
+          <div class="job__side">
+            <span class="job__date" data-i18n="exp.3.date">Ene 2022 – Jun 2022</span>
+            <span class="job__org">Creative Studios S.A.S.</span>
+          </div>
+          <div class="job__main">
+            <h4 class="job__role" data-i18n="exp.3.role">Practicante de Desarrollo Web</h4>
+            <ul class="job__list">
+              <li data-i18n="exp.3.l1">Práctica profesional de seis meses en el equipo de desarrollo web, que dio paso a mi contratación en septiembre de 2022.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
     </section>
 
 
     <!-- ============================================================
-         ÁREAS DE CONOCIMIENTO
+         02 · HABILIDADES
          ============================================================ -->
-    <section class="section section--alt" id="skills">
+    <section class="section section--alt" id="skills" aria-labelledby="skills-title">
       <header class="section__head reveal">
         <span class="section__num" data-i18n="skills.num">02 · Habilidades</span>
-        <h2 class="section__title" data-i18n="skills.title">Áreas de conocimiento.</h2>
-        <p class="section__lead" data-i18n-html="skills.lead">Agrupadas por lo que resuelven. Las marcadas con <span class="tag tag--growing">en crecimiento</span> son las que estoy fortaleciendo con proyectos propios.</p>
+        <h2 class="section__title" id="skills-title" data-i18n="skills.title">Stack técnico.</h2>
+        <p class="section__lead" data-i18n="skills.lead">Organizado por lo que resuelve en un proyecto web: construir, mantener, optimizar y conectar.</p>
       </header>
 
       <div class="skills reveal">
-        <article class="skill">
-          <h3 class="skill__title"><span class="skill__ic" aria-hidden="true">{ }</span>Programming</h3>
+        <article class="skill skill--main">
+          <span class="skill__badge" data-i18n="skills.main">Especialidad</span>
+          <h3 class="skill__title"><span class="skill__ic" aria-hidden="true">W</span>Web Implementation</h3>
           <ul class="skill__list">
-            <li>Python <span class="tag tag--growing" data-i18n="skills.growing">en crecimiento</span></li>
-            <li>JavaScript</li>
-            <li>PHP</li>
-          </ul>
-        </article>
-
-        <article class="skill">
-          <h3 class="skill__title"><span class="skill__ic" aria-hidden="true">⇄</span>Automation</h3>
-          <ul class="skill__list">
-            <li>n8n</li>
-            <li>Webhooks</li>
-            <li>APIs</li>
-          </ul>
-        </article>
-
-        <article class="skill">
-          <h3 class="skill__title"><span class="skill__ic" aria-hidden="true">▤</span>Backend &amp; Data</h3>
-          <ul class="skill__list">
-            <li>REST APIs</li>
-            <li>SQL <span class="tag tag--growing" data-i18n="skills.growing">en crecimiento</span></li>
-            <li data-i18n="skills.databases">Bases de datos</li>
-          </ul>
-        </article>
-
-        <article class="skill">
-          <h3 class="skill__title"><span class="skill__ic" aria-hidden="true">&lt;/&gt;</span>Web Development</h3>
-          <ul class="skill__list">
-            <li>HTML</li>
-            <li>CSS</li>
             <li>WordPress</li>
+            <li>Elementor</li>
             <li>Crocoblock</li>
+            <li>WooCommerce</li>
+            <li data-i18n="skills.plugins">Plugins e integraciones</li>
+          </ul>
+          <p class="skill__note" data-i18n="skills.main.note">Mi foco profesional: llevar un diseño entregado a un sitio WordPress funcional, responsive y listo para publicar.</p>
+        </article>
+
+        <article class="skill">
+          <h3 class="skill__title"><span class="skill__ic" aria-hidden="true">&lt;/&gt;</span>Frontend</h3>
+          <ul class="skill__list">
+            <li>HTML5</li>
+            <li>CSS3</li>
+            <li>JavaScript</li>
+            <li data-i18n="skills.responsive">Diseño responsive</li>
           </ul>
         </article>
 
         <article class="skill">
-          <h3 class="skill__title"><span class="skill__ic" aria-hidden="true">⌘</span>Tools</h3>
+          <h3 class="skill__title"><span class="skill__ic" aria-hidden="true">▤</span>Web Management</h3>
           <ul class="skill__list">
-            <li>Git</li>
-            <li>GitHub</li>
+            <li>Hosting</li>
             <li>cPanel</li>
+            <li data-i18n="skills.dns">DNS y dominios</li>
+            <li data-i18n="skills.migrations">Migraciones web</li>
+            <li data-i18n="skills.maintenance">Mantenimiento</li>
+          </ul>
+        </article>
+
+        <article class="skill">
+          <h3 class="skill__title"><span class="skill__ic" aria-hidden="true">↗</span>Optimization &amp; Analytics</h3>
+          <ul class="skill__list">
+            <li>SEO</li>
+            <li data-i18n="skills.analytics">Analítica web</li>
+            <li data-i18n="skills.a11y">Accesibilidad</li>
+            <li data-i18n="skills.qa">Control de calidad</li>
+            <li data-i18n="skills.perf">Optimización de rendimiento</li>
+          </ul>
+        </article>
+
+        <article class="skill skill--extra">
+          <h3 class="skill__title"><span class="skill__ic" aria-hidden="true">⇄</span>Automation &amp; Development</h3>
+          <ul class="skill__list">
+            <li>Python</li>
+            <li>APIs REST</li>
+            <li>n8n</li>
+            <li>SQL</li>
+            <li data-i18n="skills.automation">Automatización de procesos</li>
           </ul>
         </article>
       </div>
 
-      <p class="skills__extra reveal" data-i18n-html="skills.extra"><strong>También en mi experiencia:</strong> hosting y DNS, migraciones de sitios y SEO técnico.</p>
+      <p class="skills__extra reveal" data-i18n-html="skills.tools"><strong>Herramientas:</strong> Git y GitHub · Google Analytics y Search Console · Screaming Frog, Semrush y Ahrefs · Postman.</p>
     </section>
 
 
     <!-- ============================================================
-         PROYECTOS DESTACADOS
+         03 · PROYECTOS
          ============================================================ -->
-    <section class="section" id="projects">
+    <section class="section" id="projects" aria-labelledby="projects-title">
       <header class="section__head reveal">
         <span class="section__num" data-i18n="projects.num">03 · Proyectos</span>
-        <h2 class="section__title" data-i18n="projects.title">Casos de estudio.</h2>
-        <p class="section__lead" data-i18n="projects.lead">Qué problema aborda cada proyecto, qué hice yo y en qué estado está. Los proyectos en planificación o desarrollo están marcados como tal.</p>
+        <h2 class="section__title" id="projects-title" data-i18n="projects.title">Proyectos destacados.</h2>
+        <p class="section__lead" data-i18n="projects.lead">Qué problema aborda cada proyecto, qué hice yo, con qué tecnologías y en qué estado está realmente.</p>
       </header>
 
       <div class="cases">
 
-        <!-- ============ 02 · FURLIFE LUNA ============ -->
+        <!-- ============ FURLIFE · LUNA ============ -->
         <article class="case reveal" id="furlife-luna">
           <div class="case__media">
             <div class="case__cover">
@@ -267,7 +381,7 @@
           <div class="case__body">
             <div class="case__meta">
               <span class="status status--proto" data-i18n="status.proto">Prototipo funcional</span>
-              <span class="case__type">FurLife · PetTech</span>
+              <span class="case__type" data-i18n="p2.type">FurLife · Tecnología veterinaria</span>
             </div>
             <h3 class="case__title" data-i18n="p2.title">FurLife — Asistente “Luna”</h3>
 
@@ -281,7 +395,7 @@
                 <dd data-i18n="p2.role">Diseñé y construí el workflow completo en n8n: endpoint del chat, configuración del agente, herramientas, nodo de código y flujo de recordatorios.</dd>
               </div>
               <div>
-                <dt data-i18n="case.solution">Solución implementada</dt>
+                <dt data-i18n="case.features">Funcionalidades desarrolladas</dt>
                 <dd data-i18n-html="p2.solution">Dos flujos en n8n. <strong>Chat:</strong> un webhook recibe el mensaje, un agente con Google Gemini responde con memoria por <code>session_id</code>, consulta Google Calendar y búsqueda web, y un nodo JavaScript separa un <code>action_code</code> para que la app sepa qué pantalla abrir. <strong>Recordatorio:</strong> cada día a las 8 a. m. consulta las citas del día siguiente y envía un correo por Gmail.</dd>
               </div>
             </dl>
@@ -315,7 +429,62 @@
           </div>
         </article>
 
-        <!-- ============ 03 · FURWAY ============ -->
+        <!-- ============ FURLIFE · AVATAR MATCHING ============ -->
+        <article class="case reveal" id="furlife-avatar">
+          <div class="case__media">
+            <div class="case__cover">
+              <img src="assets/img/furlife-avatar-catalog.webp" width="1400" height="884" loading="lazy" decoding="async"
+                   data-i18n-alt="p5.alt.catalog" alt="Catálogo de avatares ilustrados de perros y gatos generados por el servicio" />
+            </div>
+          </div>
+
+          <div class="case__body">
+            <div class="case__meta">
+              <span class="status status--proto" data-i18n="status.proto">Prototipo funcional</span>
+              <span class="case__type" data-i18n="p2.type">FurLife · Tecnología veterinaria</span>
+            </div>
+            <h3 class="case__title">FurLife — Avatar Matching</h3>
+
+            <dl class="case__facts">
+              <div>
+                <dt data-i18n="case.problem">Problema</dt>
+                <dd data-i18n="p5.problem">La app FurLife necesita un avatar ilustrado para cada mascota que se parezca a la real, sin diseñarlo a mano ni generar una imagen nueva con IA cada vez.</dd>
+              </div>
+              <div>
+                <dt data-i18n="case.role">Mi participación</dt>
+                <dd data-i18n="p5.role">Desarrollé la API REST: el pipeline de reconocimiento, la normalización de atributos, el matching contra el catálogo y el fallback de generación.</dd>
+              </div>
+              <div>
+                <dt data-i18n="case.features">Funcionalidades desarrolladas</dt>
+                <dd data-i18n-html="p5.solution">El endpoint <code>POST /api/avatar/match</code> recibe la foto, Google Cloud Vision la etiqueta y unos diccionarios la convierten en especie, raza, color y etapa de vida. Con <em>matching</em> difuso (Levenshtein) busca un avatar en el catálogo; si la confianza no alcanza 0,80, genera uno con FLUX vía Pollinations.ai y lo guarda en el catálogo para las siguientes solicitudes.</dd>
+              </div>
+            </dl>
+
+            <ul class="case__tech" data-i18n-aria-label="case.tech" aria-label="Tecnologías">
+              <li>Node.js</li><li>Express</li><li>REST API</li><li>Google Cloud Vision</li><li>FLUX · Pollinations.ai</li><li>Multer</li><li>Axios</li>
+            </ul>
+
+            <details class="case__more">
+              <summary data-i18n="case.screens">Ver capturas</summary>
+              <div class="case__gallery">
+                <figure>
+                  <img src="assets/img/furlife-avatar-postman.webp" width="1400" height="754" loading="lazy" decoding="async"
+                       data-i18n-alt="p5.alt.postman" alt="Respuesta del endpoint en Postman con source, imageUrl, atributos y confidence" />
+                  <figcaption data-i18n-html="p5.caption.2">Prueba en Postman · <code>/api/avatar/match</code></figcaption>
+                </figure>
+              </div>
+            </details>
+
+            <div class="case__cta">
+              <a class="btn btn--small btn--primary" href="https://github.com/sofygg10/furllife-avatar" target="_blank" rel="noopener" data-i18n-aria-label="p5.aria.github" aria-label="Ver el repositorio de FurLife Avatar Matching en GitHub">
+                <span data-i18n="case.repo">Repositorio</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ============ FURWAY ============ -->
         <article class="case reveal" id="furway">
           <div class="case__media">
             <div class="case__cover">
@@ -327,7 +496,7 @@
           <div class="case__body">
             <div class="case__meta">
               <span class="status status--dev" data-i18n="status.dev">En desarrollo</span>
-              <span class="case__type" data-i18n="p3.type">App móvil · Manizales</span>
+              <span class="case__type" data-i18n="p3.type">Plataforma de servicios para mascotas</span>
             </div>
             <h3 class="case__title">FurWay</h3>
 
@@ -341,10 +510,12 @@
                 <dd data-i18n="p3.role">Fundadora del proyecto: definí la idea, el modelo de funcionamiento y los flujos de la app para dueños y paseadores.</dd>
               </div>
               <div>
-                <dt data-i18n="case.solution">Solución implementada</dt>
+                <dt data-i18n="case.featuresDesigned">Funcionalidades definidas</dt>
                 <dd data-i18n="p3.solution">Una app con dos roles. El paseador crea su perfil con paquetes y precios por duración, los barrios que atiende en un mapa y sus horarios; recibe solicitudes, gestiona su agenda y consulta sus ganancias, con una comisión que baja según los paseos completados en el mes. El dueño sigue el paseo en un mapa en vivo con una línea de tiempo y fotos.</dd>
               </div>
             </dl>
+
+            <p class="case__note" data-i18n="p3.note">Aún no está publicada: las capturas muestran el estado actual de la app.</p>
 
             <details class="case__more">
               <summary data-i18n="case.screens">Ver capturas</summary>
@@ -374,114 +545,7 @@
           </div>
         </article>
 
-        <!-- ============ 04 · AURA SITE BUILDER ============ -->
-        <article class="case reveal" id="aura-site-builder">
-          <div class="case__media">
-            <div class="case__cover case__cover--soft" aria-hidden="true">
-              <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet">
-                <rect width="320" height="200" fill="#E2DDF0"/>
-                <g transform="translate(28,28)" fill="none" stroke="#211D1B" stroke-width="1.2">
-                  <rect x="0" y="0" width="264" height="22" rx="3"/>
-                  <rect x="0" y="32" width="160" height="14" rx="2" opacity=".5"/>
-                  <rect x="170" y="32" width="94" height="14" rx="2" opacity=".5"/>
-                  <rect x="0" y="56" width="120" height="60" rx="3" opacity=".55"/>
-                  <rect x="130" y="56" width="65" height="60" rx="3" opacity=".55"/>
-                  <rect x="205" y="56" width="59" height="60" rx="3" opacity=".55"/>
-                </g>
-                <text x="28" y="176" font-family="JetBrains Mono, monospace" font-size="9" fill="#211D1B" opacity=".6" letter-spacing="2">BRIEF → SITEMAP → CONTENT → WP</text>
-              </svg>
-            </div>
-          </div>
-
-          <div class="case__body">
-            <div class="case__meta">
-              <span class="status status--plan" data-i18n="status.plan">En planificación</span>
-              <span class="case__type" data-i18n="projects.type.own">Proyecto propio</span>
-            </div>
-            <h3 class="case__title">Aura Site Builder</h3>
-
-            <dl class="case__facts">
-              <div>
-                <dt data-i18n="case.problem">Problema</dt>
-                <dd data-i18n="p4.problem">Arrancar un sitio web implica tareas repetitivas antes de diseñar: definir el mapa del sitio, la estructura de páginas, los textos base y el SEO inicial.</dd>
-              </div>
-              <div>
-                <dt data-i18n="case.role">Mi participación</dt>
-                <dd data-i18n="p4.role">Proyecto individual que parte de mi trabajo como Web Implementer: identifiqué las tareas repetitivas del arranque de un sitio y estoy diseñando cómo automatizarlas.</dd>
-              </div>
-              <div>
-                <dt data-i18n="case.solutionPlanned">Solución planteada</dt>
-                <dd data-i18n="p4.solution">A partir de un brief, generar con IA un mapa del sitio, la estructura de páginas y un contenido inicial, y crearlos en WordPress mediante su REST API, orquestando el proceso con n8n.</dd>
-              </div>
-            </dl>
-
-            <ul class="case__tech" data-i18n-aria-label="case.techPlanned" aria-label="Tecnologías previstas">
-              <li>n8n</li><li>WordPress REST API</li><li>OpenAI API</li><li>JavaScript</li>
-            </ul>
-          </div>
-        </article>
-
-        <!-- ============ 05 · FURLIFE AVATAR MATCHING ============ -->
-        <article class="case reveal" id="furlife-avatar">
-          <div class="case__media">
-            <div class="case__cover">
-              <img src="assets/img/furlife-avatar-catalog.webp" width="1400" height="884" loading="lazy" decoding="async"
-                   data-i18n-alt="p5.alt.catalog" alt="Catálogo de avatares ilustrados de perros y gatos generados por el servicio" />
-            </div>
-          </div>
-
-          <div class="case__body">
-            <div class="case__meta">
-              <span class="status status--proto" data-i18n="status.proto">Prototipo funcional</span>
-              <span class="case__type">FurLife · PetTech</span>
-            </div>
-            <h3 class="case__title">FurLife — Avatar Matching</h3>
-
-            <dl class="case__facts">
-              <div>
-                <dt data-i18n="case.problem">Problema</dt>
-                <dd data-i18n="p5.problem">La app FurLife necesita un avatar ilustrado para cada mascota que se parezca a la real, sin diseñarlo a mano ni generar una imagen nueva con IA cada vez.</dd>
-              </div>
-              <div>
-                <dt data-i18n="case.role">Mi participación</dt>
-                <dd data-i18n="p5.role">Desarrollé la API REST: el pipeline de reconocimiento, la normalización de atributos, el matching contra el catálogo y el fallback de generación.</dd>
-              </div>
-              <div>
-                <dt data-i18n="case.solution">Solución implementada</dt>
-                <dd data-i18n-html="p5.solution">El endpoint <code>POST /api/avatar/match</code> recibe la foto, Google Cloud Vision la etiqueta y unos diccionarios la convierten en especie, raza, color y etapa de vida. Con <em>matching</em> difuso (Levenshtein) busca un avatar en el catálogo; si la confianza no alcanza 0,80, genera uno con FLUX vía Pollinations.ai y lo guarda en el catálogo para las siguientes solicitudes.</dd>
-              </div>
-            </dl>
-
-            <ul class="case__tech" data-i18n-aria-label="case.tech" aria-label="Tecnologías">
-              <li>Node.js</li><li>Express</li><li>REST API</li><li>Google Cloud Vision</li><li>FLUX · Pollinations.ai</li><li>Multer</li><li>Axios</li>
-            </ul>
-
-            <details class="case__more">
-              <summary data-i18n="case.screens">Ver capturas</summary>
-              <div class="case__gallery">
-                <figure>
-                  <img src="assets/img/furlife-avatar-catalog.webp" width="1400" height="884" loading="lazy" decoding="async"
-                       data-i18n-alt="p5.alt.catalog" alt="Catálogo de avatares ilustrados de perros y gatos generados por el servicio" />
-                  <figcaption data-i18n-html="p5.caption.1">Catálogo de avatares en <code>assets/avatars/</code></figcaption>
-                </figure>
-                <figure>
-                  <img src="assets/img/furlife-avatar-postman.webp" width="1400" height="754" loading="lazy" decoding="async"
-                       data-i18n-alt="p5.alt.postman" alt="Respuesta del endpoint en Postman con source, imageUrl, atributos y confidence" />
-                  <figcaption data-i18n-html="p5.caption.2">Prueba en Postman · <code>/api/avatar/match</code></figcaption>
-                </figure>
-              </div>
-            </details>
-
-            <div class="case__cta">
-              <a class="btn btn--small btn--primary" href="https://github.com/sofygg10/furllife-avatar" target="_blank" rel="noopener" data-i18n-aria-label="p5.aria.github" aria-label="Ver el repositorio de FurLife Avatar Matching en GitHub">
-                <span data-i18n="case.repo">Repositorio</span>
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </a>
-            </div>
-          </div>
-        </article>
-
-        <!-- ============ 06 · PUNTO RUTA ============ -->
+        <!-- ============ PUNTO RUTA ============ -->
         <article class="case reveal" id="punto-ruta">
           <div class="case__media case__media--fill">
             <div class="case__cover case__cover--puntoruta">
@@ -507,7 +571,7 @@
                 <dd data-i18n="p6.role">Investigación del sistema de transporte de la ciudad, recolección y estructuración de los datos de rutas y desarrollo front-end de la interfaz.</dd>
               </div>
               <div>
-                <dt data-i18n="case.solution">Solución implementada</dt>
+                <dt data-i18n="case.features">Funcionalidades desarrolladas</dt>
                 <dd data-i18n="p6.solution">Una app para consultar las rutas de bus de la ciudad, publicada en App Store y Google Play, con un sitio web informativo.</dd>
               </div>
             </dl>
@@ -527,130 +591,102 @@
             </div>
           </div>
         </article>
+
+        <!-- ============================================================
+             PLANTILLA · PROYECTO DEMO DE WORDPRESS / ELEMENTOR
+             ------------------------------------------------------------
+             Para añadir un proyecto demostrativo: copia este bloque fuera
+             del comentario, cambia el id, la imagen (WebP en assets/img/),
+             los textos y el estado real (status--plan | dev | proto | live).
+             Crea las claves pN.* en ES y EN dentro de js/main.js.
+
+        <article class="case reveal" id="wp-demo-1">
+          <div class="case__media">
+            <div class="case__cover">
+              <img src="assets/img/wp-demo-1.webp" width="1400" height="900" loading="lazy" decoding="async"
+                   data-i18n-alt="p7.alt.cover" alt="" />
+            </div>
+          </div>
+          <div class="case__body">
+            <div class="case__meta">
+              <span class="status status--live" data-i18n="status.live">Publicado</span>
+              <span class="case__type" data-i18n="projects.type.wpDemo">Demo · WordPress + Elementor</span>
+            </div>
+            <h3 class="case__title" data-i18n="p7.title"></h3>
+            <dl class="case__facts">
+              <div><dt data-i18n="case.problem">Problema</dt><dd data-i18n="p7.problem"></dd></div>
+              <div><dt data-i18n="case.role">Mi participación</dt><dd data-i18n="p7.role"></dd></div>
+              <div><dt data-i18n="case.features">Funcionalidades desarrolladas</dt><dd data-i18n="p7.solution"></dd></div>
+            </dl>
+            <ul class="case__tech" data-i18n-aria-label="case.tech" aria-label="Tecnologías">
+              <li>WordPress</li><li>Elementor</li>
+            </ul>
+            <div class="case__cta">
+              <a class="btn btn--small btn--primary" href="#" target="_blank" rel="noopener">
+                <span data-i18n="case.demo">Ver demo</span>
+              </a>
+            </div>
+          </div>
+        </article>
+        ============================================================ -->
+
       </div>
     </section>
 
 
     <!-- ============================================================
-         PRÓXIMO PROYECTO · API REST EN PYTHON (planificación)
+         04 · AUTOMATIZACIÓN Y DESARROLLO (complemento)
          ============================================================ -->
-    <section class="section section--alt" id="next">
+    <section class="section section--alt" id="automation" aria-labelledby="auto-title">
       <header class="section__head reveal">
-        <span class="section__num" data-i18n="next.num">04 · Próximo proyecto</span>
-        <h2 class="section__title" data-i18n="next.title">API REST en Python para gestionar solicitudes de automatización.</h2>
-        <p class="section__lead" data-i18n="next.lead">Mi siguiente proyecto para practicar desarrollo backend. Esta es la propuesta y el plan; todavía no hay código publicado.</p>
+        <span class="section__num" data-i18n="auto.num">04 · Automatización y desarrollo</span>
+        <h2 class="section__title section__title--sm" id="auto-title" data-i18n="auto.title">Más allá del CMS.</h2>
+        <p class="section__lead" data-i18n="auto.lead">Un complemento a mi perfil web: conocimientos que uso para conectar un sitio con otras herramientas y quitar trabajo manual de los procesos.</p>
       </header>
 
-      <div class="next reveal">
-        <div class="next__col">
-          <div class="case__meta">
-            <span class="status status--plan" data-i18n="status.plan">En planificación</span>
-          </div>
-          <p class="next__desc" data-i18n="next.desc">Un servicio donde un equipo registra procesos que quiere automatizar, los prioriza y sigue su estado. Es el tipo de solicitud que recibía como implementadora, ahora modelada como una API.</p>
+      <ul class="abilities reveal">
+        <li class="ability">
+          <span class="ability__k">n8n</span>
+          <p data-i18n="auto.n8n">Workflows con webhooks, agentes de IA, tareas programadas y nodos de código en JavaScript.</p>
+          <a class="ability__link" href="#furlife-luna" data-i18n="auto.n8n.link">Ver FurLife Luna</a>
+        </li>
+        <li class="ability">
+          <span class="ability__k">APIs REST</span>
+          <p data-i18n="auto.api">Consumo y desarrollo de endpoints, manejo de JSON y pruebas con Postman.</p>
+          <a class="ability__link" href="#furlife-avatar" data-i18n="auto.api.link">Ver Avatar Matching</a>
+        </li>
+        <li class="ability">
+          <span class="ability__k" data-i18n="auto.integrations.k">Integraciones</span>
+          <p data-i18n="auto.integrations">Conectar el CMS con el correo y otras herramientas mediante APIs y webhooks, como hice en Orbidi.</p>
+          <a class="ability__link" href="#experience" data-i18n="auto.integrations.link">Ver experiencia</a>
+        </li>
+        <li class="ability">
+          <span class="ability__k">Python</span>
+          <p data-i18n="auto.python">Scripts y análisis de datos; lo trabajé en el bootcamp de Inteligencia Artificial de MinTIC.</p>
+          <a class="ability__link" href="#education" data-i18n="auto.python.link">Ver certificación</a>
+        </li>
+        <li class="ability">
+          <span class="ability__k">SQL</span>
+          <p data-i18n="auto.sql">Consultas y bases de datos relacionales.</p>
+        </li>
+      </ul>
 
-          <h3 class="next__h" data-i18n="next.arch">Arquitectura propuesta</h3>
-          <ol class="arch" data-i18n-aria-label="next.arch" aria-label="Arquitectura propuesta">
-            <li><span class="arch__k">Cliente</span><span class="arch__v" data-i18n="next.arch.client">Swagger UI · n8n · Postman</span></li>
-            <li><span class="arch__k">Routers</span><span class="arch__v">FastAPI · /requests</span></li>
-            <li><span class="arch__k">Schemas</span><span class="arch__v" data-i18n="next.arch.schemas">Pydantic · validaciones</span></li>
-            <li><span class="arch__k">Services</span><span class="arch__v" data-i18n="next.arch.services">lógica de negocio y errores</span></li>
-            <li><span class="arch__k">Data</span><span class="arch__v">SQLAlchemy · SQLite → PostgreSQL</span></li>
-          </ol>
-
-          <h3 class="next__h" data-i18n="next.endpoints">Endpoints previstos</h3>
-          <ul class="endpoints">
-            <li><span class="verb verb--post">POST</span><code>/requests</code></li>
-            <li><span class="verb verb--get">GET</span><code>/requests?status=&amp;priority=</code></li>
-            <li><span class="verb verb--get">GET</span><code>/requests/{id}</code></li>
-            <li><span class="verb verb--patch">PATCH</span><code>/requests/{id}</code></li>
-            <li><span class="verb verb--del">DELETE</span><code>/requests/{id}</code></li>
-          </ul>
-        </div>
-
-        <div class="next__col">
-          <h3 class="next__h" data-i18n="next.plan">Plan de desarrollo</h3>
-          <ol class="roadmap">
-            <li><strong data-i18n="next.step.1.t">Estructura del proyecto</strong><span data-i18n="next.step.1.d">Repositorio en GitHub, entorno virtual, dependencias y estructura por capas.</span></li>
-            <li><strong data-i18n="next.step.2.t">Modelo de datos</strong><span data-i18n="next.step.2.d">Tabla de solicitudes: título, descripción, solicitante, prioridad, estado y fechas. SQLite en desarrollo.</span></li>
-            <li><strong data-i18n="next.step.3.t">CRUD</strong><span data-i18n="next.step.3.d">Crear, listar con filtros, consultar, actualizar y eliminar solicitudes.</span></li>
-            <li><strong data-i18n="next.step.4.t">Validaciones y errores</strong><span data-i18n="next.step.4.d">Esquemas Pydantic, respuestas 404 y 422 claras y un manejador de errores común.</span></li>
-            <li><strong data-i18n="next.step.5.t">Pruebas</strong><span data-i18n="next.step.5.d">Pruebas básicas con pytest y TestClient para cada endpoint.</span></li>
-            <li><strong data-i18n="next.step.6.t">Documentación</strong><span data-i18n="next.step.6.d">Swagger generado por FastAPI y un README con instalación y ejemplos.</span></li>
-            <li><strong data-i18n="next.step.7.t">Extra: integración con n8n</strong><span data-i18n="next.step.7.d">Un webhook que cree solicitudes desde un formulario o un correo.</span></li>
-          </ol>
-          <p class="case__note" data-i18n="next.note">El repositorio se enlazará aquí cuando empiece el desarrollo.</p>
-        </div>
-      </div>
+      <p class="automation__more reveal">
+        <a class="btn btn--small btn--ghost" href="https://github.com/sofygg10" target="_blank" rel="noopener" data-i18n-aria-label="auto.github.aria" aria-label="Ver mi perfil de GitHub (abre en una pestaña nueva)">
+          <span data-i18n="auto.github">Más código en GitHub</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </p>
     </section>
 
 
     <!-- ============================================================
-         EXPERIENCIA
+         05 · FORMACIÓN Y CERTIFICACIONES
          ============================================================ -->
-    <section class="section" id="experience">
+    <section class="section" id="education" aria-labelledby="edu-title">
       <header class="section__head reveal">
-        <span class="section__num" data-i18n="exp.num">05 · Experiencia</span>
-        <h2 class="section__title" data-i18n="exp.title">Experiencia profesional.</h2>
-      </header>
-
-      <ol class="jobs">
-        <li class="job reveal">
-          <div class="job__side">
-            <span class="job__date" data-i18n="exp.1.date">Mar 2025 – Jun 2026</span>
-            <span class="job__org">Orbidi</span>
-          </div>
-          <div class="job__main">
-            <h3 class="job__role">Web Implementer</h3>
-            <ul class="job__list">
-              <li data-i18n="exp.1.l1">Implementé sitios en WordPress con Crocoblock, configurando tipos de contenido personalizados y lógica dinámica en producción.</li>
-              <li data-i18n="exp.1.l2">Construí flujos de automatización en n8n para interceptar excepciones del CMS y clasificar correos entrantes.</li>
-              <li data-i18n="exp.1.l3">Administré hosting con cPanel, ejecuté migraciones de sitios y configuré zonas DNS (registros A, CNAME y TXT).</li>
-              <li data-i18n="exp.1.l4">Di soporte técnico preventivo y correctivo después de cada despliegue.</li>
-            </ul>
-            <ul class="job__tags"><li>WordPress</li><li>Crocoblock</li><li>n8n</li><li>APIs</li><li>cPanel</li><li>DNS</li></ul>
-          </div>
-        </li>
-
-        <li class="job reveal">
-          <div class="job__side">
-            <span class="job__date" data-i18n="exp.2.date">Sep 2022 – Sep 2024</span>
-            <span class="job__org">Creative Studios S.A.S.</span>
-          </div>
-          <div class="job__main">
-            <h3 class="job__role" data-i18n="exp.2.role">Desarrolladora Web Front-End / Analista SEO</h3>
-            <ul class="job__list">
-              <li data-i18n="exp.2.l1">Desarrollé y ajusté código front-end en HTML, CSS y JavaScript para sitios en producción.</li>
-              <li data-i18n="exp.2.l2">Realicé auditorías técnicas de rendimiento, indexabilidad y arquitectura web con Screaming Frog, Ahrefs y Semrush.</li>
-              <li data-i18n="exp.2.l3">Optimicé velocidad de carga y estructura semántica de los sitios.</li>
-              <li data-i18n="exp.2.l4">Administré y mantuve sitios en WordPress y Wix.</li>
-            </ul>
-            <ul class="job__tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>WordPress</li><li data-i18n="exp.tag.seo">SEO técnico</li></ul>
-          </div>
-        </li>
-
-        <li class="job reveal">
-          <div class="job__side">
-            <span class="job__date" data-i18n="exp.3.date">Ene 2022 – Jun 2022</span>
-            <span class="job__org">Creative Studios S.A.S.</span>
-          </div>
-          <div class="job__main">
-            <h3 class="job__role" data-i18n="exp.3.role">Practicante de Desarrollo Web</h3>
-            <ul class="job__list">
-              <li data-i18n="exp.3.l1">Práctica profesional de seis meses en el equipo de desarrollo web, que dio paso a mi contratación en septiembre de 2022.</li>
-            </ul>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-
-    <!-- ============================================================
-         EDUCACIÓN
-         ============================================================ -->
-    <section class="section section--alt" id="education">
-      <header class="section__head reveal">
-        <span class="section__num" data-i18n="edu.num">06 · Formación</span>
-        <h2 class="section__title" data-i18n="edu.title">Educación.</h2>
+        <span class="section__num" data-i18n="edu.num">05 · Formación</span>
+        <h2 class="section__title" id="edu-title" data-i18n="edu.title">Formación y certificaciones.</h2>
       </header>
 
       <div class="edu reveal">
@@ -695,13 +731,13 @@
 
 
     <!-- ============================================================
-         CONTACTO
+         06 · CONTACTO
          ============================================================ -->
-    <section class="section" id="contact">
+    <section class="section section--alt" id="contact" aria-labelledby="contact-title">
       <header class="section__head reveal">
-        <span class="section__num" data-i18n="contact.num">07 · Contacto</span>
-        <h2 class="section__title" data-i18n="contact.title">¿Hablamos?</h2>
-        <p class="section__lead" data-i18n="contact.lead">Estoy buscando oportunidades como desarrolladora junior en automatización, Python, integraciones o backend. Escríbeme y te respondo personalmente.</p>
+        <span class="section__num" data-i18n="contact.num">06 · Contacto</span>
+        <h2 class="section__title" id="contact-title" data-i18n-html="contact.title">¿Buscas a alguien que <em>implemente</em> tu próximo sitio?</h2>
+        <p class="section__lead" data-i18n="contact.lead">Estoy disponible para roles remotos como WordPress Developer o Web Implementation Specialist, en Colombia, Latinoamérica o con equipos internacionales. Respondo personalmente.</p>
       </header>
 
       <div class="contact reveal">
@@ -752,21 +788,21 @@
             </span>
             <span class="channel__txt">
               <span class="channel__lbl" data-i18n="channel.cv">Hoja de vida</span>
-              <span class="channel__val" data-i18n="cta.cv">Descargar hoja de vida</span>
+              <span class="channel__val" data-i18n="cta.cv">Descargar CV</span>
             </span>
           </a>
 
-          <p class="contact__loc" data-i18n="channel.location">Manizales, Colombia · disponible para trabajo remoto o híbrido</p>
+          <p class="contact__loc"><span class="dot" aria-hidden="true"></span><span data-i18n="channel.location">Manizales, Colombia (UTC−5) · disponible para trabajo remoto</span></p>
         </div>
 
         <form class="contact__form" id="contactForm" novalidate>
           <div class="field">
             <label for="cf-name" data-i18n="form.name">Nombre</label>
-            <input type="text" id="cf-name" name="name" required autocomplete="name" data-i18n-placeholder="form.namePh" placeholder="Tu nombre" />
+            <input type="text" id="cf-name" name="name" required autocomplete="name" aria-describedby="contactStatus" data-i18n-placeholder="form.namePh" placeholder="Tu nombre" />
           </div>
           <div class="field">
             <label for="cf-email" data-i18n="form.email">Correo</label>
-            <input type="email" id="cf-email" name="email" required autocomplete="email" data-i18n-placeholder="form.emailPh" placeholder="tunombre@empresa.com" />
+            <input type="email" id="cf-email" name="email" required autocomplete="email" aria-describedby="contactStatus" data-i18n-placeholder="form.emailPh" placeholder="tunombre@empresa.com" />
           </div>
           <div class="field">
             <label for="cf-topic" data-i18n="form.topic">Tema</label>
@@ -779,7 +815,7 @@
           </div>
           <div class="field">
             <label for="cf-message" data-i18n="form.message">Mensaje</label>
-            <textarea id="cf-message" name="message" rows="5" required data-i18n-placeholder="form.messagePh" placeholder="Cuéntame brevemente"></textarea>
+            <textarea id="cf-message" name="message" rows="5" required aria-describedby="contactStatus" data-i18n-placeholder="form.messagePh" placeholder="Cuéntame brevemente"></textarea>
           </div>
           <button type="submit" class="btn btn--primary btn--block">
             <span data-i18n="form.submit">Enviar mensaje</span>
@@ -793,8 +829,8 @@
 
   <footer class="footer">
     <div class="footer__inner">
-      <span>© <span id="year">2026</span> Sofía González García</span>
-      <span data-i18n="footer.tech">Hecho con HTML, CSS y JavaScript</span>
+      <span>© <span id="year">2026</span> Sofía González García · WordPress Developer &amp; Web Implementation Specialist</span>
+      <a href="#hero" class="footer__top" data-i18n="footer.top">Volver arriba ↑</a>
     </div>
   </footer>
 

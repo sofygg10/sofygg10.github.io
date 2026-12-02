@@ -7,8 +7,9 @@
      2. i18n — aplicar idioma y selector
      3. Menú móvil
      4. Reveal on scroll
-     5. Enlace de hoja de vida (respaldo si el PDF aún no existe)
-     6. Formulario de contacto (mailto)
+     5. Sección activa en la navegación
+     6. Enlace de hoja de vida (respaldo si el PDF aún no existe)
+     7. Formulario de contacto (mailto)
    ============================================================ */
 
 (() => {
@@ -25,17 +26,17 @@
   const I18N = {
     es: {
       // META
-      'meta.title': 'Sofía González · Automation & Software Developer · Python · APIs · n8n',
-      'meta.description': 'Portafolio de Sofía González: automatización de procesos con n8n, integración de APIs REST y webhooks, desarrollo web y crecimiento hacia el desarrollo backend con Python y SQL.',
-      'meta.og.title': 'Sofía González — Automation & Software Developer',
-      'meta.og.description': 'Automatización con n8n, integración de APIs y desarrollo web. Creciendo hacia el desarrollo backend con Python.',
+      'meta.title': 'Sofía González · WordPress Developer & Web Implementation Specialist',
+      'meta.description': 'Sofía González, WordPress Developer y Web Implementation Specialist en Colombia. Implementación de sitios con WordPress, Elementor, Crocoblock y WooCommerce, hosting, migraciones, SEO y automatización. Disponible para trabajo remoto.',
+      'meta.og.title': 'Sofía González — WordPress Developer & Web Implementation Specialist',
+      'meta.og.description': 'Implementación web con WordPress, Elementor, Crocoblock y WooCommerce, con SEO, analítica y automatización. Disponible para trabajo remoto.',
 
       // NAV
       'nav.skip': 'Saltar al contenido',
-      'nav.about': 'Sobre mí',
+      'nav.experience': 'Experiencia',
       'nav.skills': 'Habilidades',
       'nav.projects': 'Proyectos',
-      'nav.experience': 'Experiencia',
+      'nav.automation': 'Automatización',
       'nav.education': 'Formación',
       'nav.contact': 'Contacto',
       'nav.aria.home': 'Inicio · Sofía González',
@@ -45,57 +46,108 @@
       'nav.aria.lang': 'Cambiar idioma',
 
       // HERO
-      'hero.status': 'Manizales, CO · abierta a oportunidades',
-      'hero.title': 'Construyo soluciones digitales que <em>conectan sistemas</em> y automatizan procesos.',
-      'hero.pitch': 'Me interesa desarrollar soluciones tecnológicas que simplifiquen procesos, conecten herramientas y transformen ideas en productos funcionales. Combino experiencia en desarrollo web, automatización e integración de sistemas.',
-      'hero.flow.aria': 'Ilustración de un flujo que conecta un webhook, un workflow en n8n, una API REST, una base de datos SQL y una notificación',
-      'cta.projects': 'Explorar proyectos',
-      'cta.cv': 'Descargar hoja de vida',
-      'cta.cvFallback': 'Ver trayectoria en LinkedIn',
-      'cta.contact': 'Contactarme',
+      'hero.status': 'Disponible para trabajo remoto · Colombia (UTC−5)',
+      'hero.pitch': 'Especialista en implementación web con experiencia construyendo y optimizando sitios web mediante WordPress, Elementor y herramientas de desarrollo frontend. Combino conocimientos técnicos, SEO y automatización para crear experiencias digitales funcionales y eficientes.',
+      'hero.stack.aria': 'Tecnologías principales',
+      'hero.flow.aria': 'Ilustración del proceso de implementación de un sitio: diseño entregado, construcción en WordPress y Elementor, funcionalidades con Crocoblock y WooCommerce, ajuste responsive, SEO y analítica, y revisión de calidad antes de publicar',
+      'hero.flow.design': 'Diseño entregado',
+      'hero.flow.optimize': 'SEO · Analítica',
+      'hero.flow.qa': 'Accesibilidad · QA',
+      'cta.projects': 'Ver proyectos',
+      'cta.cv': 'Descargar CV',
+      'cta.linkedin.aria': 'Perfil de LinkedIn (abre en una pestaña nueva)',
 
-      // ABOUT
-      'about.num': '01 · Sobre mí',
-      'about.title': 'Del desarrollo web a la integración de sistemas.',
-      'about.photo.alt': 'Retrato de Sofía González',
-      'about.p1': 'Soy <strong>tecnóloga en Análisis y Desarrollo de Sistemas de Información</strong> y estudio noveno semestre de <strong>Ingeniería en Sistemas</strong> en la Universidad de Manizales.',
-      'about.p2': 'Mi experiencia empezó en la web. En <strong>Creative Studios</strong> hice mi práctica y luego trabajé como desarrolladora front-end y analista SEO, ajustando código, rendimiento y estructura de sitios en producción. En <strong>Orbidi</strong> implementé sitios con WordPress y Crocoblock, administré hosting, DNS y migraciones, y construí flujos en n8n que conectan el CMS, el correo y otras herramientas mediante APIs y webhooks.',
-      'about.p3': 'Ese trabajo me mostró qué es lo que más disfruto: entender cómo se mueve la información entre sistemas y escribir la lógica que la conecta. Por eso hoy oriento mi carrera hacia la <strong>automatización, la integración de APIs y el desarrollo backend con Python y SQL</strong>, y construyo proyectos propios para practicarlo.',
-      'about.fact.now.k': 'Hoy',
-      'about.fact.now.v': 'Automatización con n8n, APIs REST, webhooks y desarrollo web',
-      'about.fact.next.k': 'Hacia dónde voy',
-      'about.fact.next.v': 'Python, backend, integraciones y desarrollo de software',
-      'about.fact.roles.k': 'Roles que busco',
-      'about.fact.roles.v': 'Python Developer Jr. · Automation Developer · Analista de Integraciones y APIs · Backend / Software Developer Jr.',
+      // DE UN VISTAZO
+      'glance.role.k': 'Último cargo',
+      'glance.role.v': 'Web Implementer · Orbidi',
+      'glance.exp.k': 'Experiencia web',
+      'glance.exp.v': 'Desde 2022 · WordPress, front-end y SEO',
+      'glance.edu.k': 'Formación',
+      'glance.edu.v': 'Ingeniería en Sistemas · 9.º semestre',
+      'glance.lang.k': 'Idiomas',
+      'glance.lang.v': 'Español nativo · Inglés B1–B2',
+
+      // EXPERIENCE
+      'exp.num': '01 · Experiencia',
+      'exp.title': 'Implementación web en <em>entornos reales</em>.',
+      'exp.1.date': 'Mar 2025 – Jun 2026',
+      'exp.1.summary': 'Implementaba sitios web a partir de diseños previamente entregados, desarrollando las páginas de forma independiente: desde la construcción en WordPress hasta la configuración técnica, la optimización y la revisión final antes de publicar.',
+      'exp.1.g1.t': 'Construcción',
+      'exp.1.g1.l1': 'Implementación de sitios web a partir de diseños entregados.',
+      'exp.1.g1.l2': 'Desarrollo independiente de páginas con WordPress y Elementor.',
+      'exp.1.g1.l3': 'Funcionalidades y contenido dinámico con Crocoblock.',
+      'exp.1.g1.l4': 'Adaptación de los diseños a distintos dispositivos y resoluciones.',
+      'exp.1.g2.t': 'E-commerce e integraciones',
+      'exp.1.g2.l1': 'Implementación de tiendas online con WooCommerce.',
+      'exp.1.g2.l2': 'Configuración de plugins e integraciones.',
+      'exp.1.g2.l3': 'Ajustes de código con HTML, CSS y JavaScript.',
+      'exp.1.g2.l4': 'Flujos en n8n para interceptar excepciones del CMS y clasificar correos entrantes.',
+      'exp.1.g3.t': 'Infraestructura',
+      'exp.1.g3.l1': 'Gestión de hosting y cPanel.',
+      'exp.1.g3.l2': 'Migraciones de sitios web.',
+      'exp.1.g3.l3': 'Configuración de dominios y zonas DNS (registros A, CNAME y TXT).',
+      'exp.1.g4.t': 'Calidad y lanzamiento',
+      'exp.1.g4.l1': 'Implementación y vinculación de herramientas de analítica.',
+      'exp.1.g4.l2': 'Ajustes SEO y optimización de los sitios.',
+      'exp.1.g4.l3': 'Revisión de accesibilidad, funcionamiento y calidad antes de publicar.',
+      'exp.1.proof.t': 'Capacidades demostradas',
+      'exp.1.proof.1.t': 'Autonomía técnica',
+      'exp.1.proof.1.d': 'Desarrollo de páginas de forma independiente, del diseño entregado al sitio funcionando.',
+      'exp.1.proof.2.t': 'Fidelidad al diseño',
+      'exp.1.proof.2.d': 'Traducir un diseño a WordPress manteniéndolo consistente en móvil, tablet y escritorio.',
+      'exp.1.proof.3.t': 'Ciclo completo del sitio',
+      'exp.1.proof.3.d': 'Construcción, hosting, migración, SEO, analítica y control de calidad en un mismo flujo de trabajo.',
+      'exp.prev': 'Experiencia previa',
+      'exp.2.date': 'Sep 2022 – Sep 2024',
+      'exp.2.role': 'Desarrolladora Web Front-End / Analista SEO',
+      'exp.2.l1': 'Desarrollé y ajusté código front-end en HTML, CSS y JavaScript para sitios en producción.',
+      'exp.2.l2': 'Realicé auditorías técnicas de rendimiento, indexabilidad y arquitectura web con Screaming Frog, Ahrefs y Semrush.',
+      'exp.2.l3': 'Optimicé velocidad de carga y estructura semántica de los sitios.',
+      'exp.2.l4': 'Administré y mantuve sitios en WordPress y Wix.',
+      'exp.tag.seo': 'SEO técnico',
+      'exp.3.date': 'Ene 2022 – Jun 2022',
+      'exp.3.role': 'Practicante de Desarrollo Web',
+      'exp.3.l1': 'Práctica profesional de seis meses en el equipo de desarrollo web, que dio paso a mi contratación en septiembre de 2022.',
 
       // SKILLS
       'skills.num': '02 · Habilidades',
-      'skills.title': 'Áreas de conocimiento.',
-      'skills.lead': 'Agrupadas por lo que resuelven. Las marcadas con <span class="tag tag--growing">en crecimiento</span> son las que estoy fortaleciendo con proyectos propios.',
-      'skills.growing': 'en crecimiento',
-      'skills.databases': 'Bases de datos',
-      'skills.extra': '<strong>También en mi experiencia:</strong> hosting y DNS, migraciones de sitios y SEO técnico.',
+      'skills.title': 'Stack técnico.',
+      'skills.lead': 'Organizado por lo que resuelve en un proyecto web: construir, mantener, optimizar y conectar.',
+      'skills.main': 'Especialidad',
+      'skills.main.note': 'Mi foco profesional: llevar un diseño entregado a un sitio WordPress funcional, responsive y listo para publicar.',
+      'skills.plugins': 'Plugins e integraciones',
+      'skills.responsive': 'Diseño responsive',
+      'skills.dns': 'DNS y dominios',
+      'skills.migrations': 'Migraciones web',
+      'skills.maintenance': 'Mantenimiento',
+      'skills.analytics': 'Analítica web',
+      'skills.a11y': 'Accesibilidad',
+      'skills.qa': 'Control de calidad',
+      'skills.perf': 'Optimización de rendimiento',
+      'skills.automation': 'Automatización de procesos',
+      'skills.tools': '<strong>Herramientas:</strong> Git y GitHub · Google Analytics y Search Console · Screaming Frog, Semrush y Ahrefs · Postman.',
 
       // PROJECTS — comunes
       'projects.num': '03 · Proyectos',
-      'projects.title': 'Casos de estudio.',
-      'projects.lead': 'Qué problema aborda cada proyecto, qué hice yo y en qué estado está. Los proyectos en planificación o desarrollo están marcados como tal.',
-      'projects.type.own': 'Proyecto propio',
+      'projects.title': 'Proyectos destacados.',
+      'projects.lead': 'Qué problema aborda cada proyecto, qué hice yo, con qué tecnologías y en qué estado está realmente.',
+      'projects.type.wpDemo': 'Demo · WordPress + Elementor',
       'status.plan': 'En planificación',
       'status.dev': 'En desarrollo',
       'status.proto': 'Prototipo funcional',
       'status.live': 'Publicado',
       'case.problem': 'Problema',
       'case.role': 'Mi participación',
-      'case.solution': 'Solución implementada',
-      'case.solutionPlanned': 'Solución planteada',
+      'case.features': 'Funcionalidades desarrolladas',
+      'case.featuresDesigned': 'Funcionalidades definidas',
       'case.tech': 'Tecnologías',
-      'case.techPlanned': 'Tecnologías previstas',
       'case.screens': 'Ver capturas',
       'case.repo': 'Repositorio',
       'case.site': 'Sitio web',
+      'case.demo': 'Ver demo',
 
       // P2 · FurLife Luna
+      'p2.type': 'FurLife · Tecnología veterinaria',
       'p2.title': 'FurLife — Asistente “Luna”',
       'p2.problem': 'En el ecosistema FurLife (tecnología para el sector veterinario), los dueños de mascotas tienen dudas y citas que gestionar fuera del horario de atención, y olvidar una cita es común.',
       'p2.role': 'Diseñé y construí el workflow completo en n8n: endpoint del chat, configuración del agente, herramientas, nodo de código y flujo de recordatorios.',
@@ -108,10 +160,11 @@
       'p2.aria.github': 'Ver el repositorio de FurLife Luna en GitHub',
 
       // P3 · FurWay
-      'p3.type': 'App móvil · Manizales',
+      'p3.type': 'Plataforma de servicios para mascotas',
       'p3.problem': 'Encontrar a una persona de confianza que pasee a tu mascota suele depender de recomendaciones informales, y el dueño no sabe qué pasó durante el paseo.',
       'p3.role': 'Fundadora del proyecto: definí la idea, el modelo de funcionamiento y los flujos de la app para dueños y paseadores.',
       'p3.solution': 'Una app con dos roles. El paseador crea su perfil con paquetes y precios por duración, los barrios que atiende en un mapa y sus horarios; recibe solicitudes, gestiona su agenda y consulta sus ganancias, con una comisión que baja según los paseos completados en el mes. El dueño sigue el paseo en un mapa en vivo con una línea de tiempo y fotos.',
+      'p3.note': 'Aún no está publicada: las capturas muestran el estado actual de la app.',
       'p3.alt.logo': 'Logo de FurWay',
       'p3.alt.onboarding': 'Pantalla de bienvenida de FurWay con registro y acceso con Google',
       'p3.alt.roles': 'Selección de rol: dueño de mascota o paseador',
@@ -124,18 +177,12 @@
       'p3.caption.4': 'Panel del paseador',
       'p3.caption.5': 'Comisión escalonada',
 
-      // P4 · Aura Site Builder
-      'p4.problem': 'Arrancar un sitio web implica tareas repetitivas antes de diseñar: definir el mapa del sitio, la estructura de páginas, los textos base y el SEO inicial.',
-      'p4.role': 'Proyecto individual que parte de mi trabajo como Web Implementer: identifiqué las tareas repetitivas del arranque de un sitio y estoy diseñando cómo automatizarlas.',
-      'p4.solution': 'A partir de un brief, generar con IA un mapa del sitio, la estructura de páginas y un contenido inicial, y crearlos en WordPress mediante su REST API, orquestando el proceso con n8n.',
-
       // P5 · Avatar Matching
       'p5.problem': 'La app FurLife necesita un avatar ilustrado para cada mascota que se parezca a la real, sin diseñarlo a mano ni generar una imagen nueva con IA cada vez.',
       'p5.role': 'Desarrollé la API REST: el pipeline de reconocimiento, la normalización de atributos, el matching contra el catálogo y el fallback de generación.',
       'p5.solution': 'El endpoint <code>POST /api/avatar/match</code> recibe la foto, Google Cloud Vision la etiqueta y unos diccionarios la convierten en especie, raza, color y etapa de vida. Con <em>matching</em> difuso (Levenshtein) busca un avatar en el catálogo; si la confianza no alcanza 0,80, genera uno con FLUX vía Pollinations.ai y lo guarda en el catálogo para las siguientes solicitudes.',
       'p5.alt.catalog': 'Catálogo de avatares ilustrados de perros y gatos generados por el servicio',
       'p5.alt.postman': 'Respuesta del endpoint en Postman con source, imageUrl, atributos y confidence',
-      'p5.caption.1': 'Catálogo de avatares en <code>assets/avatars/</code>',
       'p5.caption.2': 'Prueba en Postman · <code>/api/avatar/match</code>',
       'p5.aria.github': 'Ver el repositorio de FurLife Avatar Matching en GitHub',
 
@@ -149,55 +196,26 @@
       'p6.aria.appstore': 'Ver Punto Ruta en el App Store',
       'p6.aria.site': 'Visitar el sitio web de Punto Ruta Manizales',
 
-      // NEXT · API Python
-      'next.num': '04 · Próximo proyecto',
-      'next.title': 'API REST en Python para gestionar solicitudes de automatización.',
-      'next.lead': 'Mi siguiente proyecto para practicar desarrollo backend. Esta es la propuesta y el plan; todavía no hay código publicado.',
-      'next.desc': 'Un servicio donde un equipo registra procesos que quiere automatizar, los prioriza y sigue su estado. Es el tipo de solicitud que recibía como implementadora, ahora modelada como una API.',
-      'next.arch': 'Arquitectura propuesta',
-      'next.arch.client': 'Swagger UI · n8n · Postman',
-      'next.arch.schemas': 'Pydantic · validaciones',
-      'next.arch.services': 'lógica de negocio y errores',
-      'next.endpoints': 'Endpoints previstos',
-      'next.plan': 'Plan de desarrollo',
-      'next.step.1.t': 'Estructura del proyecto',
-      'next.step.1.d': 'Repositorio en GitHub, entorno virtual, dependencias y estructura por capas.',
-      'next.step.2.t': 'Modelo de datos',
-      'next.step.2.d': 'Tabla de solicitudes: título, descripción, solicitante, prioridad, estado y fechas. SQLite en desarrollo.',
-      'next.step.3.t': 'CRUD',
-      'next.step.3.d': 'Crear, listar con filtros, consultar, actualizar y eliminar solicitudes.',
-      'next.step.4.t': 'Validaciones y errores',
-      'next.step.4.d': 'Esquemas Pydantic, respuestas 404 y 422 claras y un manejador de errores común.',
-      'next.step.5.t': 'Pruebas',
-      'next.step.5.d': 'Pruebas básicas con pytest y TestClient para cada endpoint.',
-      'next.step.6.t': 'Documentación',
-      'next.step.6.d': 'Swagger generado por FastAPI y un README con instalación y ejemplos.',
-      'next.step.7.t': 'Extra: integración con n8n',
-      'next.step.7.d': 'Un webhook que cree solicitudes desde un formulario o un correo.',
-      'next.note': 'El repositorio se enlazará aquí cuando empiece el desarrollo.',
-
-      // EXPERIENCE
-      'exp.num': '05 · Experiencia',
-      'exp.title': 'Experiencia profesional.',
-      'exp.1.date': 'Mar 2025 – Jun 2026',
-      'exp.1.l1': 'Implementé sitios en WordPress con Crocoblock, configurando tipos de contenido personalizados y lógica dinámica en producción.',
-      'exp.1.l2': 'Construí flujos de automatización en n8n para interceptar excepciones del CMS y clasificar correos entrantes.',
-      'exp.1.l3': 'Administré hosting con cPanel, ejecuté migraciones de sitios y configuré zonas DNS (registros A, CNAME y TXT).',
-      'exp.1.l4': 'Di soporte técnico preventivo y correctivo después de cada despliegue.',
-      'exp.2.date': 'Sep 2022 – Sep 2024',
-      'exp.2.role': 'Desarrolladora Web Front-End / Analista SEO',
-      'exp.2.l1': 'Desarrollé y ajusté código front-end en HTML, CSS y JavaScript para sitios en producción.',
-      'exp.2.l2': 'Realicé auditorías técnicas de rendimiento, indexabilidad y arquitectura web con Screaming Frog, Ahrefs y Semrush.',
-      'exp.2.l3': 'Optimicé velocidad de carga y estructura semántica de los sitios.',
-      'exp.2.l4': 'Administré y mantuve sitios en WordPress y Wix.',
-      'exp.tag.seo': 'SEO técnico',
-      'exp.3.date': 'Ene 2022 – Jun 2022',
-      'exp.3.role': 'Practicante de Desarrollo Web',
-      'exp.3.l1': 'Práctica profesional de seis meses en el equipo de desarrollo web, que dio paso a mi contratación en septiembre de 2022.',
+      // AUTOMATION
+      'auto.num': '04 · Automatización y desarrollo',
+      'auto.title': 'Más allá del CMS.',
+      'auto.lead': 'Un complemento a mi perfil web: conocimientos que uso para conectar un sitio con otras herramientas y quitar trabajo manual de los procesos.',
+      'auto.n8n': 'Workflows con webhooks, agentes de IA, tareas programadas y nodos de código en JavaScript.',
+      'auto.n8n.link': 'Ver FurLife Luna',
+      'auto.api': 'Consumo y desarrollo de endpoints, manejo de JSON y pruebas con Postman.',
+      'auto.api.link': 'Ver Avatar Matching',
+      'auto.integrations.k': 'Integraciones',
+      'auto.integrations': 'Conectar el CMS con el correo y otras herramientas mediante APIs y webhooks, como hice en Orbidi.',
+      'auto.integrations.link': 'Ver experiencia',
+      'auto.python': 'Scripts y análisis de datos; lo trabajé en el bootcamp de Inteligencia Artificial de MinTIC.',
+      'auto.python.link': 'Ver certificación',
+      'auto.sql': 'Consultas y bases de datos relacionales.',
+      'auto.github': 'Más código en GitHub',
+      'auto.github.aria': 'Ver mi perfil de GitHub (abre en una pestaña nueva)',
 
       // EDUCATION
-      'edu.num': '06 · Formación',
-      'edu.title': 'Educación.',
+      'edu.num': '05 · Formación',
+      'edu.title': 'Formación y certificaciones.',
       'edu.1.status': 'En curso · 9.º semestre',
       'edu.1.title': 'Ingeniería en Sistemas',
       'edu.2.title': 'Tecnología en Análisis y Desarrollo de Sistemas de Información',
@@ -214,12 +232,12 @@
       'certs.ia.aria.verify': 'Verificar autenticidad del certificado en auco.ai',
 
       // CONTACT
-      'contact.num': '07 · Contacto',
-      'contact.title': '¿Hablamos?',
-      'contact.lead': 'Estoy buscando oportunidades como desarrolladora junior en automatización, Python, integraciones o backend. Escríbeme y te respondo personalmente.',
+      'contact.num': '06 · Contacto',
+      'contact.title': '¿Buscas a alguien que <em>implemente</em> tu próximo sitio?',
+      'contact.lead': 'Estoy disponible para roles remotos como WordPress Developer o Web Implementation Specialist, en Colombia, Latinoamérica o con equipos internacionales. Respondo personalmente.',
       'channel.email': 'Correo',
       'channel.cv': 'Hoja de vida',
-      'channel.location': 'Manizales, Colombia · disponible para trabajo remoto o híbrido',
+      'channel.location': 'Manizales, Colombia (UTC−5) · disponible para trabajo remoto',
 
       'form.name': 'Nombre',
       'form.email': 'Correo',
@@ -243,22 +261,22 @@
       'form.body.from': 'Enviado desde tu portafolio web.',
 
       // FOOTER
-      'footer.tech': 'Hecho con HTML, CSS y JavaScript'
+      'footer.top': 'Volver arriba ↑'
     },
 
     en: {
       // META
-      'meta.title': 'Sofía González · Automation & Software Developer · Python · APIs · n8n',
-      'meta.description': 'Portfolio of Sofía González: process automation with n8n, REST API and webhook integrations, web development, and growing into backend development with Python and SQL.',
-      'meta.og.title': 'Sofía González — Automation & Software Developer',
-      'meta.og.description': 'Automation with n8n, API integrations and web development. Growing into backend development with Python.',
+      'meta.title': 'Sofía González · WordPress Developer & Web Implementation Specialist',
+      'meta.description': 'Sofía González, WordPress Developer and Web Implementation Specialist based in Colombia. Website implementation with WordPress, Elementor, Crocoblock and WooCommerce, hosting, migrations, SEO and automation. Available for remote work.',
+      'meta.og.title': 'Sofía González — WordPress Developer & Web Implementation Specialist',
+      'meta.og.description': 'Web implementation with WordPress, Elementor, Crocoblock and WooCommerce, plus SEO, analytics and automation. Available for remote work.',
 
       // NAV
       'nav.skip': 'Skip to content',
-      'nav.about': 'About',
+      'nav.experience': 'Experience',
       'nav.skills': 'Skills',
       'nav.projects': 'Projects',
-      'nav.experience': 'Experience',
+      'nav.automation': 'Automation',
       'nav.education': 'Education',
       'nav.contact': 'Contact',
       'nav.aria.home': 'Home · Sofía González',
@@ -268,57 +286,108 @@
       'nav.aria.lang': 'Switch language',
 
       // HERO
-      'hero.status': 'Manizales, CO · open to opportunities',
-      'hero.title': 'I build digital solutions that <em>connect systems</em> and automate processes.',
-      'hero.pitch': 'I enjoy building technology that simplifies processes, connects tools and turns ideas into working products. I combine experience in web development, automation and systems integration.',
-      'hero.flow.aria': 'Illustration of a flow connecting a webhook, an n8n workflow, a REST API, a SQL database and a notification',
-      'cta.projects': 'Explore projects',
+      'hero.status': 'Available for remote work · Colombia (UTC−5)',
+      'hero.pitch': 'Web implementation specialist with experience building and optimizing websites with WordPress, Elementor and front-end development tools. I combine technical knowledge, SEO and automation to deliver functional, efficient digital experiences.',
+      'hero.stack.aria': 'Core technologies',
+      'hero.flow.aria': 'Illustration of a site implementation process: design handoff, build in WordPress and Elementor, features with Crocoblock and WooCommerce, responsive adjustments, SEO and analytics, and a quality review before launch',
+      'hero.flow.design': 'Design handoff',
+      'hero.flow.optimize': 'SEO · Analytics',
+      'hero.flow.qa': 'Accessibility · QA',
+      'cta.projects': 'View projects',
       'cta.cv': 'Download résumé',
-      'cta.cvFallback': 'See my background on LinkedIn',
-      'cta.contact': 'Get in touch',
+      'cta.linkedin.aria': 'LinkedIn profile (opens in a new tab)',
 
-      // ABOUT
-      'about.num': '01 · About',
-      'about.title': 'From web development to systems integration.',
-      'about.photo.alt': 'Portrait of Sofía González',
-      'about.p1': 'I\'m a <strong>Systems Analysis and Development Technologist</strong> and a ninth-semester <strong>Systems Engineering</strong> student at Universidad de Manizales.',
-      'about.p2': 'My experience started on the web. At <strong>Creative Studios</strong> I did my internship and then worked as a front-end developer and SEO analyst, adjusting code, performance and structure of production sites. At <strong>Orbidi</strong> I implemented sites with WordPress and Crocoblock, managed hosting, DNS and migrations, and built n8n flows that connect the CMS, email and other tools through APIs and webhooks.',
-      'about.p3': 'That work showed me what I enjoy most: understanding how information moves between systems and writing the logic that connects it. That\'s why I\'m steering my career toward <strong>automation, API integration and backend development with Python and SQL</strong>, and building my own projects to practice it.',
-      'about.fact.now.k': 'Today',
-      'about.fact.now.v': 'Automation with n8n, REST APIs, webhooks and web development',
-      'about.fact.next.k': 'Where I\'m heading',
-      'about.fact.next.v': 'Python, backend, integrations and software development',
-      'about.fact.roles.k': 'Roles I\'m looking for',
-      'about.fact.roles.v': 'Junior Python Developer · Automation Developer · Integrations & API Analyst · Junior Backend / Software Developer',
+      // AT A GLANCE
+      'glance.role.k': 'Latest role',
+      'glance.role.v': 'Web Implementer · Orbidi',
+      'glance.exp.k': 'Web experience',
+      'glance.exp.v': 'Since 2022 · WordPress, front-end and SEO',
+      'glance.edu.k': 'Education',
+      'glance.edu.v': 'Systems Engineering · 9th semester',
+      'glance.lang.k': 'Languages',
+      'glance.lang.v': 'Spanish (native) · English B1–B2',
+
+      // EXPERIENCE
+      'exp.num': '01 · Experience',
+      'exp.title': 'Web implementation in <em>real-world projects</em>.',
+      'exp.1.date': 'Mar 2025 – Jun 2026',
+      'exp.1.summary': 'I implemented websites from designs handed off to me, building the pages independently: from the WordPress build through technical setup, optimization and the final review before launch.',
+      'exp.1.g1.t': 'Build',
+      'exp.1.g1.l1': 'Implemented websites from delivered designs.',
+      'exp.1.g1.l2': 'Built pages independently with WordPress and Elementor.',
+      'exp.1.g1.l3': 'Features and dynamic content with Crocoblock.',
+      'exp.1.g1.l4': 'Adapted designs to different devices and screen sizes.',
+      'exp.1.g2.t': 'E-commerce & integrations',
+      'exp.1.g2.l1': 'Set up online stores with WooCommerce.',
+      'exp.1.g2.l2': 'Configured plugins and integrations.',
+      'exp.1.g2.l3': 'Code adjustments in HTML, CSS and JavaScript.',
+      'exp.1.g2.l4': 'n8n flows to intercept CMS exceptions and classify incoming email.',
+      'exp.1.g3.t': 'Infrastructure',
+      'exp.1.g3.l1': 'Hosting and cPanel management.',
+      'exp.1.g3.l2': 'Website migrations.',
+      'exp.1.g3.l3': 'Domain and DNS zone setup (A, CNAME and TXT records).',
+      'exp.1.g4.t': 'Quality & launch',
+      'exp.1.g4.l1': 'Set up and connected analytics tools.',
+      'exp.1.g4.l2': 'SEO adjustments and site optimization.',
+      'exp.1.g4.l3': 'Accessibility, functionality and quality review before launch.',
+      'exp.1.proof.t': 'Demonstrated capabilities',
+      'exp.1.proof.1.t': 'Technical autonomy',
+      'exp.1.proof.1.d': 'Building pages independently, from the delivered design to a working site.',
+      'exp.1.proof.2.t': 'Design fidelity',
+      'exp.1.proof.2.d': 'Turning a design into WordPress and keeping it consistent on mobile, tablet and desktop.',
+      'exp.1.proof.3.t': 'Full site lifecycle',
+      'exp.1.proof.3.d': 'Build, hosting, migration, SEO, analytics and quality control within one workflow.',
+      'exp.prev': 'Previous experience',
+      'exp.2.date': 'Sep 2022 – Sep 2024',
+      'exp.2.role': 'Front-End Web Developer / SEO Analyst',
+      'exp.2.l1': 'Developed and adjusted front-end code in HTML, CSS and JavaScript for production sites.',
+      'exp.2.l2': 'Ran technical audits of performance, indexability and site architecture with Screaming Frog, Ahrefs and Semrush.',
+      'exp.2.l3': 'Improved page-load speed and semantic structure.',
+      'exp.2.l4': 'Managed and maintained WordPress and Wix sites.',
+      'exp.tag.seo': 'Technical SEO',
+      'exp.3.date': 'Jan 2022 – Jun 2022',
+      'exp.3.role': 'Web Development Intern',
+      'exp.3.l1': 'Six-month professional internship on the web development team, which led to my hiring in September 2022.',
 
       // SKILLS
       'skills.num': '02 · Skills',
-      'skills.title': 'Areas of knowledge.',
-      'skills.lead': 'Grouped by what they solve. Items marked <span class="tag tag--growing">growing</span> are the ones I\'m strengthening through my own projects.',
-      'skills.growing': 'growing',
-      'skills.databases': 'Databases',
-      'skills.extra': '<strong>Also in my experience:</strong> hosting and DNS, site migrations and technical SEO.',
+      'skills.title': 'Tech stack.',
+      'skills.lead': 'Organized by what it solves in a web project: build, maintain, optimize and connect.',
+      'skills.main': 'Core focus',
+      'skills.main.note': 'My professional focus: taking a delivered design to a functional, responsive WordPress site that is ready to launch.',
+      'skills.plugins': 'Plugins & integrations',
+      'skills.responsive': 'Responsive design',
+      'skills.dns': 'DNS & domains',
+      'skills.migrations': 'Website migrations',
+      'skills.maintenance': 'Maintenance',
+      'skills.analytics': 'Web analytics',
+      'skills.a11y': 'Accessibility',
+      'skills.qa': 'Quality assurance',
+      'skills.perf': 'Performance optimization',
+      'skills.automation': 'Process automation',
+      'skills.tools': '<strong>Tools:</strong> Git & GitHub · Google Analytics & Search Console · Screaming Frog, Semrush & Ahrefs · Postman.',
 
       // PROJECTS — common
       'projects.num': '03 · Projects',
-      'projects.title': 'Case studies.',
-      'projects.lead': 'The problem each project tackles, what I did and where it stands. Projects in planning or development are labeled as such.',
-      'projects.type.own': 'Personal project',
+      'projects.title': 'Featured projects.',
+      'projects.lead': 'The problem each project tackles, what I did, the technologies involved and where it actually stands.',
+      'projects.type.wpDemo': 'Demo · WordPress + Elementor',
       'status.plan': 'Planning',
       'status.dev': 'In development',
       'status.proto': 'Working prototype',
       'status.live': 'Published',
       'case.problem': 'Problem',
       'case.role': 'My role',
-      'case.solution': 'Implemented solution',
-      'case.solutionPlanned': 'Proposed solution',
+      'case.features': 'Features built',
+      'case.featuresDesigned': 'Features defined',
       'case.tech': 'Technologies',
-      'case.techPlanned': 'Planned technologies',
       'case.screens': 'See screenshots',
       'case.repo': 'Repository',
       'case.site': 'Website',
+      'case.demo': 'View demo',
 
       // P2 · FurLife Luna
+      'p2.type': 'FurLife · Veterinary tech',
       'p2.title': 'FurLife — “Luna” Assistant',
       'p2.problem': 'In the FurLife ecosystem (technology for the veterinary sector), pet owners have questions and appointments to handle outside office hours, and forgetting an appointment is common.',
       'p2.role': 'I designed and built the full n8n workflow: chat endpoint, agent setup, tools, code node and reminder flow.',
@@ -331,10 +400,11 @@
       'p2.aria.github': 'View the FurLife Luna repository on GitHub',
 
       // P3 · FurWay
-      'p3.type': 'Mobile app · Manizales',
+      'p3.type': 'Pet services platform',
       'p3.problem': 'Finding someone you trust to walk your pet usually depends on informal recommendations, and owners don\'t know what happened during the walk.',
       'p3.role': 'Project founder: I defined the idea, the business model and the app flows for owners and walkers.',
       'p3.solution': 'An app with two roles. Walkers set up a profile with packages and prices by duration, the neighborhoods they cover on a map and their schedule; they receive requests, manage their agenda and track earnings, with a commission that drops as they complete more walks in the month. Owners follow the walk on a live map with a timeline and photos.',
+      'p3.note': 'Not published yet: the screenshots show the app\'s current state.',
       'p3.alt.logo': 'FurWay logo',
       'p3.alt.onboarding': 'FurWay welcome screen with sign-up and Google sign-in',
       'p3.alt.roles': 'Role selection: pet owner or dog walker',
@@ -347,18 +417,12 @@
       'p3.caption.4': 'Walker dashboard',
       'p3.caption.5': 'Tiered commission',
 
-      // P4 · Aura Site Builder
-      'p4.problem': 'Starting a website involves repetitive work before any design: defining the sitemap, page structure, base copy and initial SEO.',
-      'p4.role': 'Solo project born from my work as a Web Implementer: I identified the repetitive tasks of starting a site and I\'m designing how to automate them.',
-      'p4.solution': 'From a brief, use AI to generate a sitemap, page structure and initial content, then create them in WordPress through its REST API, orchestrating the process with n8n.',
-
       // P5 · Avatar Matching
       'p5.problem': 'The FurLife app needs an illustrated avatar for each pet that resembles the real one, without drawing it by hand or generating a new AI image every time.',
       'p5.role': 'I built the REST API: the recognition pipeline, attribute normalization, catalog matching and the generation fallback.',
       'p5.solution': 'The <code>POST /api/avatar/match</code> endpoint receives the photo, Google Cloud Vision labels it and dictionaries map the labels to species, breed, color and life stage. Fuzzy <em>matching</em> (Levenshtein) looks for an avatar in the catalog; if confidence is below 0.80, it generates one with FLUX via Pollinations.ai and stores it in the catalog for future requests.',
       'p5.alt.catalog': 'Catalog of illustrated dog and cat avatars generated by the service',
       'p5.alt.postman': 'Endpoint response in Postman with source, imageUrl, attributes and confidence',
-      'p5.caption.1': 'Avatar catalog in <code>assets/avatars/</code>',
       'p5.caption.2': 'Postman test · <code>/api/avatar/match</code>',
       'p5.aria.github': 'View the FurLife Avatar Matching repository on GitHub',
 
@@ -372,55 +436,26 @@
       'p6.aria.appstore': 'View Punto Ruta on the App Store',
       'p6.aria.site': 'Visit the Punto Ruta Manizales website',
 
-      // NEXT · Python API
-      'next.num': '04 · Next project',
-      'next.title': 'A Python REST API to manage automation requests.',
-      'next.lead': 'My next project to practice backend development. This is the proposal and plan; there is no published code yet.',
-      'next.desc': 'A service where a team logs processes it wants to automate, prioritizes them and tracks their status. It\'s the kind of request I used to receive as an implementer, now modeled as an API.',
-      'next.arch': 'Proposed architecture',
-      'next.arch.client': 'Swagger UI · n8n · Postman',
-      'next.arch.schemas': 'Pydantic · validation',
-      'next.arch.services': 'business logic and errors',
-      'next.endpoints': 'Planned endpoints',
-      'next.plan': 'Development plan',
-      'next.step.1.t': 'Project structure',
-      'next.step.1.d': 'GitHub repository, virtual environment, dependencies and a layered structure.',
-      'next.step.2.t': 'Data model',
-      'next.step.2.d': 'Requests table: title, description, requester, priority, status and dates. SQLite in development.',
-      'next.step.3.t': 'CRUD',
-      'next.step.3.d': 'Create, list with filters, retrieve, update and delete requests.',
-      'next.step.4.t': 'Validation and errors',
-      'next.step.4.d': 'Pydantic schemas, clear 404 and 422 responses and a shared error handler.',
-      'next.step.5.t': 'Tests',
-      'next.step.5.d': 'Basic tests with pytest and TestClient for every endpoint.',
-      'next.step.6.t': 'Documentation',
-      'next.step.6.d': 'FastAPI-generated Swagger docs and a README with setup and examples.',
-      'next.step.7.t': 'Extra: n8n integration',
-      'next.step.7.d': 'A webhook that creates requests from a form or an email.',
-      'next.note': 'The repository will be linked here once development starts.',
-
-      // EXPERIENCE
-      'exp.num': '05 · Experience',
-      'exp.title': 'Professional experience.',
-      'exp.1.date': 'Mar 2025 – Jun 2026',
-      'exp.1.l1': 'Implemented WordPress sites with Crocoblock, configuring custom post types and dynamic logic in production.',
-      'exp.1.l2': 'Built n8n automation flows to intercept CMS exceptions and classify incoming email.',
-      'exp.1.l3': 'Managed hosting with cPanel, ran site migrations and configured DNS zones (A, CNAME and TXT records).',
-      'exp.1.l4': 'Provided preventive and corrective technical support after each deployment.',
-      'exp.2.date': 'Sep 2022 – Sep 2024',
-      'exp.2.role': 'Front-End Web Developer / SEO Analyst',
-      'exp.2.l1': 'Developed and adjusted front-end code in HTML, CSS and JavaScript for production sites.',
-      'exp.2.l2': 'Ran technical audits of performance, indexability and site architecture with Screaming Frog, Ahrefs and Semrush.',
-      'exp.2.l3': 'Improved page-load speed and semantic structure.',
-      'exp.2.l4': 'Managed and maintained WordPress and Wix sites.',
-      'exp.tag.seo': 'Technical SEO',
-      'exp.3.date': 'Jan 2022 – Jun 2022',
-      'exp.3.role': 'Web Development Intern',
-      'exp.3.l1': 'Six-month professional internship on the web development team, which led to my hiring in September 2022.',
+      // AUTOMATION
+      'auto.num': '04 · Automation & development',
+      'auto.title': 'Beyond the CMS.',
+      'auto.lead': 'A complement to my web profile: skills I use to connect a site with other tools and take manual work out of processes.',
+      'auto.n8n': 'Workflows with webhooks, AI agents, scheduled tasks and JavaScript code nodes.',
+      'auto.n8n.link': 'See FurLife Luna',
+      'auto.api': 'Consuming and building endpoints, working with JSON and testing in Postman.',
+      'auto.api.link': 'See Avatar Matching',
+      'auto.integrations.k': 'Integrations',
+      'auto.integrations': 'Connecting the CMS with email and other tools through APIs and webhooks, as I did at Orbidi.',
+      'auto.integrations.link': 'See experience',
+      'auto.python': 'Scripts and data analysis; I worked with it in the MinTIC Artificial Intelligence bootcamp.',
+      'auto.python.link': 'See certification',
+      'auto.sql': 'Queries and relational databases.',
+      'auto.github': 'More code on GitHub',
+      'auto.github.aria': 'View my GitHub profile (opens in a new tab)',
 
       // EDUCATION
-      'edu.num': '06 · Education',
-      'edu.title': 'Education.',
+      'edu.num': '05 · Education',
+      'edu.title': 'Education & certifications.',
       'edu.1.status': 'In progress · 9th semester',
       'edu.1.title': 'Systems Engineering',
       'edu.2.title': 'Technologist in Information Systems Analysis and Development',
@@ -437,12 +472,12 @@
       'certs.ia.aria.verify': 'Verify certificate authenticity on auco.ai',
 
       // CONTACT
-      'contact.num': '07 · Contact',
-      'contact.title': 'Let\'s talk',
-      'contact.lead': 'I\'m looking for junior developer roles in automation, Python, integrations or backend. Write to me and I\'ll reply personally.',
+      'contact.num': '06 · Contact',
+      'contact.title': 'Looking for someone to <em>implement</em> your next site?',
+      'contact.lead': 'I\'m available for remote roles as a WordPress Developer or Web Implementation Specialist, in Colombia, Latin America or with international teams. I reply personally.',
       'channel.email': 'Email',
       'channel.cv': 'Résumé',
-      'channel.location': 'Manizales, Colombia · available for remote or hybrid work',
+      'channel.location': 'Manizales, Colombia (UTC−5) · available for remote work',
 
       'form.name': 'Name',
       'form.email': 'Email',
@@ -466,7 +501,7 @@
       'form.body.from': 'Sent from your portfolio website.',
 
       // FOOTER
-      'footer.tech': 'Built with HTML, CSS and JavaScript'
+      'footer.top': 'Back to top ↑'
     }
   };
 
@@ -601,33 +636,52 @@
 
 
   /* ============================================================
-     5 · HOJA DE VIDA
+     5 · SECCIÓN ACTIVA EN LA NAVEGACIÓN
+     ------------------------------------------------------------
+     Marca con aria-current el enlace de la sección visible.
+     ============================================================ */
+  const navLinks = menu ? [...menu.querySelectorAll('a[href^="#"]')] : [];
+  const sections = navLinks
+    .map(link => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+
+  if ('IntersectionObserver' in window && sections.length) {
+    const setCurrent = (id) => {
+      navLinks.forEach(link => {
+        const on = link.getAttribute('href') === '#' + id;
+        link.classList.toggle('is-current', on);
+        if (on) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    };
+
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) setCurrent(entry.target.id); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+
+    sections.forEach(s => spy.observe(s));
+  }
+
+
+  /* ============================================================
+     6 · HOJA DE VIDA
      ------------------------------------------------------------
      Mientras el PDF no esté publicado en assets/docs/, los botones
-     de descarga llevan a LinkedIn para no mostrar un enlace roto.
-     En cuanto el archivo exista, funcionan solos.
+     de descarga se ocultan para no mostrar un enlace roto (LinkedIn
+     ya está visible en el hero y en contacto). En cuanto el archivo
+     exista, aparecen solos.
      ============================================================ */
-  const CV_FALLBACK = 'https://www.linkedin.com/in/sofia-gonzalez-63b192244/';
   const cvLinks = document.querySelectorAll('.js-cv');
 
   if (cvLinks.length && location.protocol.startsWith('http')) {
     fetch(cvLinks[0].getAttribute('href'), { method: 'HEAD' })
       .then(res => { if (!res.ok) throw new Error('cv missing'); })
-      .catch(() => {
-        cvLinks.forEach(link => {
-          link.setAttribute('href', CV_FALLBACK);
-          link.removeAttribute('download');
-          link.setAttribute('target', '_blank');
-          link.setAttribute('rel', 'noopener');
-          link.querySelectorAll('[data-i18n="cta.cv"]').forEach(el => { el.dataset.i18n = 'cta.cvFallback'; });
-        });
-        applyTranslations(currentLang);
-      });
+      .catch(() => document.documentElement.classList.add('cv-missing'));
   }
 
 
   /* ============================================================
-     6 · FORMULARIO DE CONTACTO
+     7 · FORMULARIO DE CONTACTO
      ============================================================ */
   const INBOX_EMAIL = 'sofygonzalez1012@gmail.com';
 
@@ -659,6 +713,7 @@
       if (!ok) {
         status.textContent = dict['form.errors.fields'];
         status.className = 'contact__status is-error';
+        form.querySelector('[aria-invalid="true"]')?.focus();
         return;
       }
 
