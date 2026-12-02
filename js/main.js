@@ -65,7 +65,7 @@
       'glance.edu.k': 'Formación',
       'glance.edu.v': 'Ingeniería en Sistemas · 9.º semestre',
       'glance.lang.k': 'Idiomas',
-      'glance.lang.v': 'Español nativo · Inglés B1–B2',
+      'glance.lang.v': 'Español nativo · Inglés B1',
 
       // EXPERIENCE
       'exp.num': '01 · Experiencia',
@@ -81,7 +81,6 @@
       'exp.1.g2.l1': 'Implementación de tiendas online con WooCommerce.',
       'exp.1.g2.l2': 'Configuración de plugins e integraciones.',
       'exp.1.g2.l3': 'Ajustes de código con HTML, CSS y JavaScript.',
-      'exp.1.g2.l4': 'Flujos en n8n para interceptar excepciones del CMS y clasificar correos entrantes.',
       'exp.1.g3.t': 'Infraestructura',
       'exp.1.g3.l1': 'Gestión de hosting y cPanel.',
       'exp.1.g3.l2': 'Migraciones de sitios web.',
@@ -205,8 +204,7 @@
       'auto.api': 'Consumo y desarrollo de endpoints, manejo de JSON y pruebas con Postman.',
       'auto.api.link': 'Ver Avatar Matching',
       'auto.integrations.k': 'Integraciones',
-      'auto.integrations': 'Conectar el CMS con el correo y otras herramientas mediante APIs y webhooks, como hice en Orbidi.',
-      'auto.integrations.link': 'Ver experiencia',
+      'auto.integrations': 'Conectar servicios y herramientas mediante APIs REST, webhooks y JSON.',
       'auto.python': 'Scripts y análisis de datos; lo trabajé en el bootcamp de Inteligencia Artificial de MinTIC.',
       'auto.python.link': 'Ver certificación',
       'auto.sql': 'Consultas y bases de datos relacionales.',
@@ -305,7 +303,7 @@
       'glance.edu.k': 'Education',
       'glance.edu.v': 'Systems Engineering · 9th semester',
       'glance.lang.k': 'Languages',
-      'glance.lang.v': 'Spanish (native) · English B1–B2',
+      'glance.lang.v': 'Spanish (native) · English B1',
 
       // EXPERIENCE
       'exp.num': '01 · Experience',
@@ -321,7 +319,6 @@
       'exp.1.g2.l1': 'Set up online stores with WooCommerce.',
       'exp.1.g2.l2': 'Configured plugins and integrations.',
       'exp.1.g2.l3': 'Code adjustments in HTML, CSS and JavaScript.',
-      'exp.1.g2.l4': 'n8n flows to intercept CMS exceptions and classify incoming email.',
       'exp.1.g3.t': 'Infrastructure',
       'exp.1.g3.l1': 'Hosting and cPanel management.',
       'exp.1.g3.l2': 'Website migrations.',
@@ -445,8 +442,7 @@
       'auto.api': 'Consuming and building endpoints, working with JSON and testing in Postman.',
       'auto.api.link': 'See Avatar Matching',
       'auto.integrations.k': 'Integrations',
-      'auto.integrations': 'Connecting the CMS with email and other tools through APIs and webhooks, as I did at Orbidi.',
-      'auto.integrations.link': 'See experience',
+      'auto.integrations': 'Connecting services and tools through REST APIs, webhooks and JSON.',
       'auto.python': 'Scripts and data analysis; I worked with it in the MinTIC Artificial Intelligence bootcamp.',
       'auto.python.link': 'See certification',
       'auto.sql': 'Queries and relational databases.',
