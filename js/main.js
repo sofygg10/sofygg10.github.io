@@ -49,6 +49,7 @@
       'hero.status': 'Disponible para trabajo remoto · Colombia (UTC−5)',
       'hero.pitch': 'Especialista en implementación web con experiencia construyendo y optimizando sitios web mediante WordPress, Elementor y herramientas de desarrollo frontend. Combino conocimientos técnicos, SEO y automatización para crear experiencias digitales funcionales y eficientes.',
       'hero.stack.aria': 'Tecnologías principales',
+      'hero.portrait.alt': 'Retrato de Sofía González',
       'hero.flow.aria': 'Ilustración del proceso de implementación de un sitio: diseño entregado, construcción en WordPress y Elementor, funcionalidades con Crocoblock y WooCommerce, ajuste responsive, SEO y analítica, y revisión de calidad antes de publicar',
       'hero.flow.design': 'Diseño entregado',
       'hero.flow.optimize': 'SEO · Analítica',
@@ -289,6 +290,7 @@
       'hero.status': 'Available for remote work · Colombia (UTC−5)',
       'hero.pitch': 'Web implementation specialist with experience building and optimizing websites with WordPress, Elementor and front-end development tools. I combine technical knowledge, SEO and automation to deliver functional, efficient digital experiences.',
       'hero.stack.aria': 'Core technologies',
+      'hero.portrait.alt': 'Portrait of Sofía González',
       'hero.flow.aria': 'Illustration of a site implementation process: design handoff, build in WordPress and Elementor, features with Crocoblock and WooCommerce, responsive adjustments, SEO and analytics, and a quality review before launch',
       'hero.flow.design': 'Design handoff',
       'hero.flow.optimize': 'SEO · Analytics',
@@ -683,12 +685,14 @@
   /* ============================================================
      7 · FORMULARIO DE CONTACTO
      ------------------------------------------------------------
-     Envía el mensaje con FormSubmit (formsubmit.co), que lo reenvía
-     al correo de Sofía sin necesidad de backend propio. Si el envío
-     falla, se ofrece el correo directo como alternativa.
+     Envía el mensaje con Web3Forms (web3forms.com), que lo reenvía
+     al correo de Sofía sin backend propio. La access key es pública
+     por diseño (solo permite enviar a ese correo). Si el envío falla
+     o falta la key, se ofrece el correo directo como alternativa.
      ============================================================ */
-  const INBOX_EMAIL = 'sofygonzalez1012@gmail.com';
-  const FORM_ENDPOINT = `https://formsubmit.co/ajax/${INBOX_EMAIL}`;
+  const INBOX_EMAIL   = 'sofygonzalez1012@gmail.com';
+  const FORM_ENDPOINT = 'https://api.web3forms.com/submit';
+  const FORM_KEY      = '';   // ← access key de Web3Forms
 
   const form   = document.getElementById('contactForm');
   const status = document.getElementById('contactStatus');
@@ -755,18 +759,18 @@
       setStatus('', null);
 
       try {
+        if (!FORM_KEY) throw new Error('missing access key');
         const res = await fetch(FORM_ENDPOINT, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
           body: JSON.stringify({
-            [dict['form.body.nameLabel']]: name.value.trim(),
-            [dict['form.body.emailLabel']]: email.value.trim(),
+            access_key: FORM_KEY,
+            subject: `[${dict['form.subjectPrefix']}] ${topicLabel} · ${name.value.trim()}`,
+            from_name: 'Portafolio · sofygg10.github.io',
+            name: name.value.trim(),
+            email: email.value.trim(),
             [dict['form.body.topicLabel']]: topicLabel,
-            [dict['form.message']]: message.value.trim(),
-            _replyto: email.value.trim(),
-            _subject: `[${dict['form.subjectPrefix']}] ${topicLabel} · ${name.value.trim()}`,
-            _template: 'table',
-            _captcha: 'false'
+            message: message.value.trim()
           })
         });
         const data = await res.json().catch(() => ({}));

@@ -57,7 +57,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 
-  <link rel="preload" as="image" href="assets/img/profile.webp" type="image/webp" />
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
@@ -106,7 +105,7 @@
       <div class="hero__grid">
         <div class="hero__copy">
           <p class="hero__eyebrow">
-            <span class="hero__avatar"><img src="assets/img/profile.webp" alt="" width="44" height="44" fetchpriority="high" /></span>
+            <span class="hero__avatar"><img src="assets/img/portrait-400.webp" alt="" width="84" height="84" /></span>
             <span>
               <strong>Sofía González</strong>
               <span class="hero__status"><span class="dot" aria-hidden="true"></span><span data-i18n="hero.status">Disponible para trabajo remoto · Colombia (UTC−5)</span></span>
@@ -137,6 +136,12 @@
           </div>
         </div>
 
+        <div class="hero__visual">
+          <div class="portrait">
+            <img src="assets/img/portrait-720.webp" srcset="assets/img/portrait-400.webp 400w, assets/img/portrait-720.webp 720w" sizes="(max-width: 900px) 0px, 360px"
+                 width="720" height="900" fetchpriority="high" decoding="async" data-i18n-alt="hero.portrait.alt" alt="Retrato de Sofía González" />
+          </div>
+
         <!-- Elemento gráfico: el proceso de implementación de un sitio (ilustrativo) -->
         <figure class="flow" role="img" data-i18n-aria-label="hero.flow.aria" aria-label="Ilustración del proceso de implementación de un sitio: diseño entregado, construcción en WordPress y Elementor, funcionalidades con Crocoblock y WooCommerce, ajuste responsive, SEO y analítica, y revisión de calidad antes de publicar">
           <div class="flow__bar" aria-hidden="true">
@@ -152,6 +157,7 @@
             <li class="flow__node flow__node--done"><span class="flow__k">qa</span><span class="flow__v"><span data-i18n="hero.flow.qa">Accesibilidad · QA</span> <span class="flow__ok">✓</span></span></li>
           </ol>
         </figure>
+        </div>
       </div>
 
       <!-- Respuestas rápidas para quien revisa el perfil -->
