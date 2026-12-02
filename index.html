@@ -801,37 +801,22 @@
           <p class="contact__loc"><span class="dot" aria-hidden="true"></span><span data-i18n="channel.location">Manizales, Colombia (UTC−5) · disponible para trabajo remoto</span></p>
         </div>
 
-        <form class="contact__form" id="contactForm" novalidate>
-          <div class="field">
-            <label for="cf-name" data-i18n="form.name">Nombre</label>
-            <input type="text" id="cf-name" name="name" required autocomplete="name" aria-describedby="contactStatus" data-i18n-placeholder="form.namePh" placeholder="Tu nombre" />
+        <div class="mailcard">
+          <span class="mailcard__lbl" data-i18n="mail.label">Escríbeme a mi correo</span>
+          <a class="mailcard__addr" href="mailto:sofygonzalez1012@gmail.com">sofygonzalez1012@gmail.com</a>
+          <p class="mailcard__text" data-i18n="mail.text">Cuéntame sobre la vacante o el proyecto y te respondo personalmente.</p>
+          <div class="mailcard__cta">
+            <a class="btn btn--primary" href="mailto:sofygonzalez1012@gmail.com?subject=Oportunidad%20laboral%20%C2%B7%20Portafolio">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M4 7l8 6 8-6" stroke="currentColor" stroke-width="1.8"/></svg>
+              <span data-i18n="mail.write">Escribir correo</span>
+            </a>
+            <button type="button" class="btn btn--ghost js-copy" data-copy="sofygonzalez1012@gmail.com">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.8"/><path d="M5 15V5a1 1 0 011-1h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              <span data-i18n="mail.copy">Copiar correo</span>
+            </button>
           </div>
-          <div class="field">
-            <label for="cf-email" data-i18n="form.email">Correo</label>
-            <input type="email" id="cf-email" name="email" required autocomplete="email" aria-describedby="contactStatus" data-i18n-placeholder="form.emailPh" placeholder="tunombre@empresa.com" />
-          </div>
-          <div class="field">
-            <label for="cf-topic" data-i18n="form.topic">Tema</label>
-            <select id="cf-topic" name="topic">
-              <option value="oportunidad" data-i18n="form.topic.opportunity">Oportunidad laboral</option>
-              <option value="proyecto" data-i18n="form.topic.project">Proyecto</option>
-              <option value="colaboracion" data-i18n="form.topic.collab">Colaboración</option>
-              <option value="otro" data-i18n="form.topic.other">Otro</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="cf-message" data-i18n="form.message">Mensaje</label>
-            <textarea id="cf-message" name="message" rows="5" required aria-describedby="contactStatus" data-i18n-placeholder="form.messagePh" placeholder="Cuéntame brevemente"></textarea>
-          </div>
-          <div class="field field--hp" aria-hidden="true">
-            <label for="cf-hp">No completar</label>
-            <input type="text" id="cf-hp" name="_honey" tabindex="-1" autocomplete="off" />
-          </div>
-          <button type="submit" class="btn btn--primary btn--block">
-            <span data-i18n="form.submit">Enviar mensaje</span>
-          </button>
-          <p class="contact__status" id="contactStatus" role="status" aria-live="polite"></p>
-        </form>
+          <p class="mailcard__status" id="copyStatus" role="status" aria-live="polite"></p>
+        </div>
       </div>
     </section>
 

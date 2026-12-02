@@ -9,7 +9,7 @@
      4. Reveal on scroll
      5. Sección activa en la navegación
      6. Enlace de hoja de vida (respaldo si el PDF aún no existe)
-     7. Formulario de contacto (mailto)
+     7. Copiar correo
    ============================================================ */
 
 (() => {
@@ -240,26 +240,13 @@
       'channel.cv': 'Hoja de vida',
       'channel.location': 'Manizales, Colombia (UTC−5) · disponible para trabajo remoto',
 
-      'form.name': 'Nombre',
-      'form.email': 'Correo',
-      'form.topic': 'Tema',
-      'form.message': 'Mensaje',
-      'form.namePh': 'Tu nombre',
-      'form.emailPh': 'tunombre@empresa.com',
-      'form.messagePh': 'Cuéntame brevemente',
-      'form.topic.opportunity': 'Oportunidad laboral',
-      'form.topic.project': 'Proyecto',
-      'form.topic.collab': 'Colaboración',
-      'form.topic.other': 'Otro',
-      'form.submit': 'Enviar mensaje',
-      'form.errors.fields': 'Revisa los campos resaltados.',
-      'form.sending': 'Enviando…',
-      'form.success': '¡Gracias! Tu mensaje fue enviado. Te responderé pronto.',
-      'form.error': 'No se pudo enviar el mensaje. Escríbeme directamente a',
-      'form.subjectPrefix': 'Portafolio',
-      'form.body.nameLabel': 'Nombre',
-      'form.body.emailLabel': 'Correo',
-      'form.body.topicLabel': 'Tema',
+      'mail.label': 'Escríbeme a mi correo',
+      'mail.text': 'Cuéntame sobre la vacante o el proyecto y te respondo personalmente.',
+      'mail.write': 'Escribir correo',
+      'mail.copy': 'Copiar correo',
+      'mail.copied': 'Correo copiado. Pégalo en tu correo para escribirme.',
+      'mail.copyFail': 'No se pudo copiar: selecciona el correo y cópialo manualmente.',
+
 
       // FOOTER
       'footer.top': 'Volver arriba ↑'
@@ -481,26 +468,13 @@
       'channel.cv': 'Résumé',
       'channel.location': 'Manizales, Colombia (UTC−5) · available for remote work',
 
-      'form.name': 'Name',
-      'form.email': 'Email',
-      'form.topic': 'Topic',
-      'form.message': 'Message',
-      'form.namePh': 'Your name',
-      'form.emailPh': 'yourname@company.com',
-      'form.messagePh': 'Tell me briefly',
-      'form.topic.opportunity': 'Job opportunity',
-      'form.topic.project': 'Project',
-      'form.topic.collab': 'Collaboration',
-      'form.topic.other': 'Other',
-      'form.submit': 'Send message',
-      'form.errors.fields': 'Please review the highlighted fields.',
-      'form.sending': 'Sending…',
-      'form.success': "Thank you! Your message was sent. I'll get back to you soon.",
-      'form.error': "The message couldn't be sent. Please email me directly at",
-      'form.subjectPrefix': 'Portfolio',
-      'form.body.nameLabel': 'Name',
-      'form.body.emailLabel': 'Email',
-      'form.body.topicLabel': 'Topic',
+      'mail.label': 'Email me',
+      'mail.text': "Tell me about the role or project and I'll reply personally.",
+      'mail.write': 'Write an email',
+      'mail.copy': 'Copy email',
+      'mail.copied': 'Email copied. Paste it into your email app to write to me.',
+      'mail.copyFail': "Couldn't copy: select the address and copy it manually.",
+
 
       // FOOTER
       'footer.top': 'Back to top ↑'
@@ -683,107 +657,23 @@
 
 
   /* ============================================================
-     7 · FORMULARIO DE CONTACTO
+     7 · COPIAR CORREO
      ------------------------------------------------------------
-     Envía el mensaje con Web3Forms (web3forms.com), que lo reenvía
-     al correo de Sofía sin backend propio. La access key es pública
-     por diseño (solo permite enviar a ese correo). Si el envío falla
-     o falta la key, se ofrece el correo directo como alternativa.
+     Alternativa al enlace mailto para quien no tiene un programa de
+     correo configurado (por ejemplo, quien usa Gmail en el navegador).
      ============================================================ */
-  const INBOX_EMAIL   = 'sofygonzalez1012@gmail.com';
-  const FORM_ENDPOINT = 'https://api.web3forms.com/submit';
-  const FORM_KEY      = '';   // ← access key de Web3Forms
+  const copyStatus = document.getElementById('copyStatus');
 
-  const form   = document.getElementById('contactForm');
-  const status = document.getElementById('contactStatus');
-
-  if (form && status) {
-    const submitBtn   = form.querySelector('button[type="submit"]');
-    const submitLabel = submitBtn.querySelector('[data-i18n]');
-
-    const setError = (field, on) => {
-      field.closest('.field')?.classList.toggle('is-error', on);
-      field.setAttribute('aria-invalid', String(on));
-    };
-
-    const setStatus = (text, kind) => {
-      status.textContent = text;
-      status.className = 'contact__status' + (kind ? ' is-' + kind : '');
-    };
-
-    const setSending = (on) => {
+  document.querySelectorAll('.js-copy').forEach(btn => {
+    btn.addEventListener('click', async () => {
       const dict = I18N[currentLang] || I18N.es;
-      submitBtn.disabled = on;
-      submitBtn.setAttribute('aria-busy', String(on));
-      submitLabel.textContent = dict[on ? 'form.sending' : 'form.submit'];
-    };
-
-    const showFallback = (dict) => {
-      status.className = 'contact__status is-error';
-      status.textContent = dict['form.error'] + ' ';
-      const link = document.createElement('a');
-      link.href = `mailto:${INBOX_EMAIL}`;
-      link.textContent = INBOX_EMAIL;
-      status.appendChild(link);
-    };
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const dict = I18N[currentLang] || I18N.es;
-
-      const name    = form.elements['name'];
-      const email   = form.elements['email'];
-      const topic   = form.elements['topic'];
-      const message = form.elements['message'];
-      const honey   = form.elements['_honey'];
-
-      [name, email, message].forEach(f => setError(f, false));
-
-      let ok = true;
-      if (!name.value.trim()) { setError(name, true); ok = false; }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { setError(email, true); ok = false; }
-      if (message.value.trim().length < 10) { setError(message, true); ok = false; }
-
-      if (!ok) {
-        setStatus(dict['form.errors.fields'], 'error');
-        form.querySelector('[aria-invalid="true"]')?.focus();
-        return;
-      }
-
-      // Campo trampa: solo los bots lo rellenan.
-      if (honey && honey.value) return;
-
-      const topicLabel = topic.options[topic.selectedIndex].text;
-
-      setSending(true);
-      setStatus('', null);
-
       try {
-        if (!FORM_KEY) throw new Error('missing access key');
-        const res = await fetch(FORM_ENDPOINT, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-          body: JSON.stringify({
-            access_key: FORM_KEY,
-            subject: `[${dict['form.subjectPrefix']}] ${topicLabel} · ${name.value.trim()}`,
-            from_name: 'Portafolio · sofygg10.github.io',
-            name: name.value.trim(),
-            email: email.value.trim(),
-            [dict['form.body.topicLabel']]: topicLabel,
-            message: message.value.trim()
-          })
-        });
-        const data = await res.json().catch(() => ({}));
-        if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'send failed');
-
-        form.reset();
-        setStatus(dict['form.success'], 'ok');
-      } catch (err) {
-        showFallback(dict);
-      } finally {
-        setSending(false);
+        await navigator.clipboard.writeText(btn.dataset.copy);
+        if (copyStatus) copyStatus.textContent = dict['mail.copied'];
+      } catch {
+        if (copyStatus) copyStatus.textContent = dict['mail.copyFail'];
       }
     });
-  }
+  });
 
 })();

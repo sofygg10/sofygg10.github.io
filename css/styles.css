@@ -1040,48 +1040,36 @@ code {
 
 .contact__loc { display: flex; align-items: center; margin: 6px 0 0; font-size: 14px; color: var(--tinta-65); }
 
-.contact__form {
-  background: var(--lino-2);
-  border: 1px solid var(--hair);
+.mailcard {
+  background: var(--tinta);
+  color: var(--lino);
   border-radius: var(--r-lg);
-  padding: clamp(20px, 3vw, 30px);
+  padding: clamp(24px, 3.4vw, 38px);
   display: grid;
   gap: 14px;
+  align-content: start;
+  box-shadow: var(--shadow);
 }
-.field { display: flex; flex-direction: column; gap: 6px; }
-.field label { font-size: 13.5px; font-weight: 600; }
-.field input,
-.field select,
-.field textarea {
-  font: inherit;
-  font-size: 15px;
-  color: var(--tinta);
-  background: var(--lino);
-  border: 1px solid var(--hair-strong);
-  border-radius: var(--r-sm);
-  padding: 11px 13px;
-  transition: border-color .2s var(--ease), box-shadow .2s var(--ease);
+.mailcard__lbl { font-family: var(--mono); font-size: 12px; color: var(--rosa); }
+.mailcard__addr {
+  font-size: clamp(20px, 2.4vw, 27px);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: rgba(222, 182, 174, 0.5);
+  text-underline-offset: 6px;
+  transition: text-decoration-color .2s var(--ease);
 }
-.field input::placeholder,
-.field textarea::placeholder { color: rgba(33, 29, 27, 0.5); }
-.field input:focus,
-.field select:focus,
-.field textarea:focus {
-  outline: none;
-  border-color: var(--tinta);
-  box-shadow: 0 0 0 3px var(--lavanda-soft);
-}
-.field textarea { resize: vertical; min-height: 120px; }
-.field.is-error input,
-.field.is-error textarea { border-color: var(--rosa-ink); box-shadow: 0 0 0 3px var(--rosa-soft); }
+.mailcard__addr:hover { text-decoration-color: var(--rosa); }
+.mailcard__text { margin: 0; font-size: 15.5px; color: rgba(244, 239, 232, 0.75); max-width: 44ch; }
+.mailcard__cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.mailcard .btn--primary { background: var(--lino); color: var(--tinta); }
+.mailcard .btn--primary:hover { background: var(--rosa-soft); }
+.mailcard .btn--ghost { color: var(--lino); border-color: rgba(244, 239, 232, 0.3); }
+.mailcard .btn--ghost:hover { background: rgba(244, 239, 232, 0.08); border-color: var(--lino); }
+.mailcard__status { margin: 0; min-height: 20px; font-size: 13.5px; color: #9FD3A9; }
 
-.field--hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.contact__form { position: relative; }
-.btn:disabled { opacity: .6; cursor: progress; }
-.contact__status a { text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
-.contact__status { margin: 0; min-height: 20px; font-size: 13.5px; color: var(--tinta-65); }
-.contact__status.is-ok    { color: var(--verde-ink); }
-.contact__status.is-error { color: var(--rosa-ink); }
 
 
 /* ============================================================
@@ -1129,6 +1117,7 @@ code {
   .case__media { border-right: none; border-bottom: 1px solid var(--hair); }
 
   .contact { grid-template-columns: 1fr; }
+  .mailcard { order: -1; }
   .edu { grid-template-columns: 1fr; }
 
   .glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
