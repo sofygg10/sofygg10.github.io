@@ -252,13 +252,13 @@
       'form.topic.other': 'Otro',
       'form.submit': 'Enviar mensaje',
       'form.errors.fields': 'Revisa los campos resaltados.',
-      'form.success': 'Abriendo tu cliente de correo: solo presiona enviar.',
+      'form.sending': 'Enviando…',
+      'form.success': '¡Gracias! Tu mensaje fue enviado. Te responderé pronto.',
+      'form.error': 'No se pudo enviar el mensaje. Escríbeme directamente a',
       'form.subjectPrefix': 'Portafolio',
-      'form.body.greeting': 'Hola Sofía,',
       'form.body.nameLabel': 'Nombre',
       'form.body.emailLabel': 'Correo',
       'form.body.topicLabel': 'Tema',
-      'form.body.from': 'Enviado desde tu portafolio web.',
 
       // FOOTER
       'footer.top': 'Volver arriba ↑'
@@ -492,13 +492,13 @@
       'form.topic.other': 'Other',
       'form.submit': 'Send message',
       'form.errors.fields': 'Please review the highlighted fields.',
-      'form.success': 'Opening your email client: just hit send.',
+      'form.sending': 'Sending…',
+      'form.success': "Thank you! Your message was sent. I'll get back to you soon.",
+      'form.error': "The message couldn't be sent. Please email me directly at",
       'form.subjectPrefix': 'Portfolio',
-      'form.body.greeting': 'Hi Sofía,',
       'form.body.nameLabel': 'Name',
       'form.body.emailLabel': 'Email',
       'form.body.topicLabel': 'Topic',
-      'form.body.from': 'Sent from your portfolio website.',
 
       // FOOTER
       'footer.top': 'Back to top ↑'
@@ -682,19 +682,48 @@
 
   /* ============================================================
      7 · FORMULARIO DE CONTACTO
+     ------------------------------------------------------------
+     Envía el mensaje con FormSubmit (formsubmit.co), que lo reenvía
+     al correo de Sofía sin necesidad de backend propio. Si el envío
+     falla, se ofrece el correo directo como alternativa.
      ============================================================ */
   const INBOX_EMAIL = 'sofygonzalez1012@gmail.com';
+  const FORM_ENDPOINT = `https://formsubmit.co/ajax/${INBOX_EMAIL}`;
 
   const form   = document.getElementById('contactForm');
   const status = document.getElementById('contactStatus');
 
   if (form && status) {
+    const submitBtn   = form.querySelector('button[type="submit"]');
+    const submitLabel = submitBtn.querySelector('[data-i18n]');
+
     const setError = (field, on) => {
       field.closest('.field')?.classList.toggle('is-error', on);
       field.setAttribute('aria-invalid', String(on));
     };
 
-    form.addEventListener('submit', (e) => {
+    const setStatus = (text, kind) => {
+      status.textContent = text;
+      status.className = 'contact__status' + (kind ? ' is-' + kind : '');
+    };
+
+    const setSending = (on) => {
+      const dict = I18N[currentLang] || I18N.es;
+      submitBtn.disabled = on;
+      submitBtn.setAttribute('aria-busy', String(on));
+      submitLabel.textContent = dict[on ? 'form.sending' : 'form.submit'];
+    };
+
+    const showFallback = (dict) => {
+      status.className = 'contact__status is-error';
+      status.textContent = dict['form.error'] + ' ';
+      const link = document.createElement('a');
+      link.href = `mailto:${INBOX_EMAIL}`;
+      link.textContent = INBOX_EMAIL;
+      status.appendChild(link);
+    };
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const dict = I18N[currentLang] || I18N.es;
 
@@ -702,6 +731,7 @@
       const email   = form.elements['email'];
       const topic   = form.elements['topic'];
       const message = form.elements['message'];
+      const honey   = form.elements['_honey'];
 
       [name, email, message].forEach(f => setError(f, false));
 
@@ -711,29 +741,44 @@
       if (message.value.trim().length < 10) { setError(message, true); ok = false; }
 
       if (!ok) {
-        status.textContent = dict['form.errors.fields'];
-        status.className = 'contact__status is-error';
+        setStatus(dict['form.errors.fields'], 'error');
         form.querySelector('[aria-invalid="true"]')?.focus();
         return;
       }
 
+      // Campo trampa: solo los bots lo rellenan.
+      if (honey && honey.value) return;
+
       const topicLabel = topic.options[topic.selectedIndex].text;
-      const subject = `[${dict['form.subjectPrefix']}] ${topicLabel} · ${name.value.trim()}`;
-      const body =
-        `${dict['form.body.greeting']}\n\n` +
-        `${message.value.trim()}\n\n` +
-        `— — —\n` +
-        `${dict['form.body.nameLabel']}: ${name.value.trim()}\n` +
-        `${dict['form.body.emailLabel']}: ${email.value.trim()}\n` +
-        `${dict['form.body.topicLabel']}: ${topicLabel}\n` +
-        `${dict['form.body.from']}`;
 
-      window.location.href = `mailto:${INBOX_EMAIL}` +
-        `?subject=${encodeURIComponent(subject)}` +
-        `&body=${encodeURIComponent(body)}`;
+      setSending(true);
+      setStatus('', null);
 
-      status.textContent = dict['form.success'];
-      status.className = 'contact__status is-ok';
+      try {
+        const res = await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({
+            [dict['form.body.nameLabel']]: name.value.trim(),
+            [dict['form.body.emailLabel']]: email.value.trim(),
+            [dict['form.body.topicLabel']]: topicLabel,
+            [dict['form.message']]: message.value.trim(),
+            _replyto: email.value.trim(),
+            _subject: `[${dict['form.subjectPrefix']}] ${topicLabel} · ${name.value.trim()}`,
+            _template: 'table',
+            _captcha: 'false'
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'send failed');
+
+        form.reset();
+        setStatus(dict['form.success'], 'ok');
+      } catch (err) {
+        showFallback(dict);
+      } finally {
+        setSending(false);
+      }
     });
   }
 

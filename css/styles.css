@@ -1033,6 +1033,10 @@ code {
 .field.is-error input,
 .field.is-error textarea { border-color: var(--rosa-ink); box-shadow: 0 0 0 3px var(--rosa-soft); }
 
+.field--hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.contact__form { position: relative; }
+.btn:disabled { opacity: .6; cursor: progress; }
+.contact__status a { text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
 .contact__status { margin: 0; min-height: 20px; font-size: 13.5px; color: var(--tinta-65); }
 .contact__status.is-ok    { color: var(--verde-ink); }
 .contact__status.is-error { color: var(--rosa-ink); }
